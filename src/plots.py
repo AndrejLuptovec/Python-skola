@@ -405,8 +405,10 @@ M5_STYLE = {
 
 
 def fig_m5_var_forecasts(fc: pd.DataFrame, loss: pd.Series, examples: pd.DataFrame, path,
-                         zoom=("2020-02-10", "2020-04-30")):
-    """What did the copula models predict for tomorrow's loss, and what happened?"""
+                         zoom=("2020-02-10", "2020-04-30"), suptitle: str | None = None):
+    """What did the copula models predict for tomorrow's loss, and what happened?
+
+    ``suptitle`` (Milestone 6) names the portfolio; the Milestone 5 figure omits it."""
     loss = loss.reindex(fc.index)
     fig, axes = plt.subplots(2, 1, figsize=(12, 8.6), gridspec_kw={"height_ratios": [1, 1.35]})
     ax = axes[0]
@@ -450,6 +452,8 @@ def fig_m5_var_forecasts(fc: pd.DataFrame, loss: pd.Series, examples: pd.DataFra
     ax.set_ylabel("Daily portfolio loss")
     ax.set_title(f"B. Zoom: COVID-19 crash. Forecast made before the day vs the loss that occurred  [{OOS}]")
     ax.legend(loc="upper right", fontsize=7.5)
+    if suptitle:
+        fig.suptitle(suptitle, fontsize=11, fontweight="bold")
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)

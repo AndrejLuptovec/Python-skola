@@ -1,0 +1,27 @@
+check,value,p_value,pass,reference_gaussian_copula,note
+"simulated margin uniform (KS), SPY",0.00190007,0.862451,True,,
+"simulated margin uniform (KS), EEM",0.0025022,0.557555,True,,
+"simulated margin uniform (KS), TLT",0.00228742,0.671216,True,,
+"simulated margin uniform (KS), GLD",0.00262546,0.494984,True,,
+"simulated margin uniform (KS), IWM",0.00230602,0.661302,True,,
+"simulated margin uniform (KS), LQD",0.00167045,0.94252,True,,
+"Kendall tau LQD-TLT: fitted pair copula 0.475, window 0.458",0.479431,,True,,
+"Kendall tau TLT-IWM: fitted pair copula -0.250, window -0.239",-0.250991,,True,,
+"Kendall tau IWM-SPY: fitted pair copula 0.742, window 0.742",0.740978,,True,,
+"Kendall tau GLD-EEM: fitted pair copula 0.176, window 0.174",0.171918,,True,,
+"Kendall tau EEM-SPY: fitted pair copula 0.667, window 0.666",0.663711,,True,,
+all 15 pairwise Kendall taus: max |vine simulated - window|,0.04657,,True,,
+"simulated marginal quantiles 1..99 % match window, SPY (max abs diff)",0.00157573,,True,0.00157573,largest gap at the 1% quantile; mean spacing of neighbouring window order statistics there 0.0010
+"simulated marginal quantiles 1..99 % match window, EEM (max abs diff)",0.00172375,,True,0.00189442,largest gap at the 99% quantile; mean spacing of neighbouring window order statistics there 0.0021
+"simulated marginal quantiles 1..99 % match window, TLT (max abs diff)",0.000424985,,True,8.37624e-05,largest gap at the 99% quantile; mean spacing of neighbouring window order statistics there 0.0007
+"simulated marginal quantiles 1..99 % match window, GLD (max abs diff)",0.000521465,,True,0.000504444,largest gap at the 95% quantile; mean spacing of neighbouring window order statistics there 0.0002
+"simulated marginal quantiles 1..99 % match window, IWM (max abs diff)",0.00229483,,False,0.00246475,largest gap at the 99% quantile; mean spacing of neighbouring window order statistics there 0.0015
+"simulated marginal quantiles 1..99 % match window, LQD (max abs diff)",0.00108755,,True,0.00113171,largest gap at the 99% quantile; mean spacing of neighbouring window order statistics there 0.0006
+every fitted vine has d(d-1)/2 = 15 pair copulas,1,,True,,
+"only allowed families (indep, clayton, gumbel, frank)",1,,True,,
+vine refit gives identical model (JSON),1,,True,,
+same seed gives bit-identical scenarios,1,,True,,
+different seed gives different scenarios,1,,True,,
+"vine driver W = Phi(eps), eps = Gaussian-copula normals (common random numbers)",1,,True,,
+identical marginals and pseudo-observations in all models,1,,True,,
+no vine fit warnings on the feasibility windows,1,,True,,

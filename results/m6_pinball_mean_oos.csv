@@ -1,0 +1,11 @@
+model,level,mean_pinball,mean_pinball_x1e4
+Gaussian parametric,0.95,0.00085343785,8.5343785
+Historical simulation,0.95,0.00084619033,8.4619033
+Gaussian copula,0.95,0.00084527371,8.4527371
+Student-t copula,0.95,0.00084413179,8.4413179
+Archimedean vine copula,0.95,0.00084887553,8.4887553
+Gaussian parametric,0.99,0.00029431038,2.9431038
+Historical simulation,0.99,0.00029915936,2.9915936
+Gaussian copula,0.99,0.00029873121,2.9873121
+Student-t copula,0.99,0.00030066957,3.0066957
+Archimedean vine copula,0.99,0.00030411002,3.0411002

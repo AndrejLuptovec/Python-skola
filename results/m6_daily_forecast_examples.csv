@@ -1,0 +1,10 @@
+date,day_type,model_fitted_on,data_used_up_to,realised_loss_6asset,gauss_VaR99,gauss_exceeded,hs_VaR99,hs_exceeded,gcop_VaR99,gcop_exceeded,tcop_VaR99,tcop_exceeded,vcop_VaR99,vcop_exceeded,realised_loss_4asset
+2014-07-15,calm day (first trading day on/after 15 July),2014-07-01,2014-06-30,0.00364254,0.0153066,False,0.0183005,False,0.018759,False,0.019374,False,0.0193476,False,0.00318456
+2017-07-17,calm day (first trading day on/after 15 July),2017-07-03,2017-06-30,-0.000701478,0.011677,False,0.0127756,False,0.0133261,False,0.0139605,False,0.0133468,False,-0.000471805
+2018-02-05,stress day (named market event),2018-02-01,2018-01-31,0.0208597,0.0113941,True,0.0127756,True,0.0131681,True,0.0134596,True,0.0129879,True,0.021346
+2019-07-15,calm day (first trading day on/after 15 July),2019-07-01,2019-06-28,-0.00127064,0.0118447,False,0.0138798,False,0.0142309,False,0.0144744,False,0.0140287,False,-0.00203162
+2020-03-12,stress day (named market event),2020-03-02,2020-02-28,0.0678466,0.0117919,True,0.0142861,True,0.0150639,True,0.0154254,True,0.0150886,True,0.0650306
+2020-03-16,stress day (named market event),2020-03-02,2020-02-28,0.0611404,0.0117919,True,0.0142861,True,0.0150639,True,0.0154254,True,0.0150886,True,0.0580641
+2022-09-13,stress day (named market event),2022-09-01,2022-08-31,0.025189,0.0180984,True,0.0206758,True,0.0219151,True,0.0224435,True,0.021253,True,0.0256946
+2023-07-17,calm day (first trading day on/after 15 July),2023-07-03,2023-06-30,-0.00273761,0.0191739,False,0.0200687,False,0.0226368,False,0.0229116,False,0.0250803,False,-0.00187468
+2025-04-04,stress day (named market event),2025-04-01,2025-03-31,0.0342049,0.0166339,True,0.017893,True,0.0186754,True,0.0190928,True,0.0197087,True,0.0370423

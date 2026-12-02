@@ -1,0 +1,25 @@
+scope,family_rotation,tail_type,n,share
+SPY-EEM edge (tree 1),gumbel 180°,lower-lower (joint crash),177,0.9779
+SPY-EEM edge (tree 1),gumbel 0°,upper-upper (joint rally),4,0.0221
+all trees,gumbel 180°,lower-lower (joint crash),371,0.3416
+all trees,gumbel 270°,"off-diagonal (one falls, other rises)",212,0.1952
+all trees,gumbel 0°,upper-upper (joint rally),185,0.1703
+all trees,indep 0°,none (independence),138,0.1271
+all trees,gumbel 90°,"off-diagonal (one falls, other rises)",67,0.06169
+all trees,frank 0°,"none (Frank, symmetric, no tail dependence)",53,0.0488
+all trees,clayton 180°,upper-upper (joint rally),26,0.02394
+all trees,clayton 270°,"off-diagonal (one falls, other rises)",26,0.02394
+all trees,clayton 0°,lower-lower (joint crash),8,0.007366
+tree 1,gumbel 180°,lower-lower (joint crash),271,0.4991
+tree 1,gumbel 270°,"off-diagonal (one falls, other rises)",154,0.2836
+tree 1,gumbel 0°,upper-upper (joint rally),83,0.1529
+tree 1,frank 0°,"none (Frank, symmetric, no tail dependence)",35,0.06446
+trees 2-3,indep 0°,none (independence),138,0.2541
+trees 2-3,gumbel 0°,upper-upper (joint rally),102,0.1878
+trees 2-3,gumbel 180°,lower-lower (joint crash),100,0.1842
+trees 2-3,gumbel 90°,"off-diagonal (one falls, other rises)",67,0.1234
+trees 2-3,gumbel 270°,"off-diagonal (one falls, other rises)",58,0.1068
+trees 2-3,clayton 180°,upper-upper (joint rally),26,0.04788
+trees 2-3,clayton 270°,"off-diagonal (one falls, other rises)",26,0.04788
+trees 2-3,frank 0°,"none (Frank, symmetric, no tail dependence)",18,0.03315
+trees 2-3,clayton 0°,lower-lower (joint crash),8,0.01473

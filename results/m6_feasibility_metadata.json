@@ -1,0 +1,480 @@
+{
+  "sample": "IN-SAMPLE feasibility on fixed calibration windows (no forecast evaluation)",
+  "portfolio": {
+    "SPY": 0.32,
+    "EEM": 0.16,
+    "TLT": 0.16,
+    "GLD": 0.16,
+    "IWM": 0.1,
+    "LQD": 0.1
+  },
+  "environment": {
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pyvinecopulib": "1.0.1",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "data_sha256": "8c671f6422042beee1bb4f2dd1aa380cb7f96b7529b482275fc37e53d826f67d",
+  "vine_specification": "identical to Milestone 5 (config.VINE_*); 6 assets -> 5 trees, 15 pair copulas",
+  "first_window": {
+    "loglik": 2709.389171798449,
+    "loglik_itau_same_families": 2695.946488975589,
+    "aic": -5390.778343596898,
+    "bic": -5318.945759972748,
+    "npars": 14.0,
+    "structure": "T1: EEM-GLD; EEM-SPY; IWM-SPY; IWM-TLT; LQD-TLT / T2: EEM-IWM|SPY; GLD-SPY|EEM; IWM-LQD|TLT; SPY-TLT|IWM / T3: EEM-TLT|IWM,SPY; GLD-IWM|EEM,SPY; LQD-SPY|IWM,TLT / T4: EEM-LQD|IWM,SPY,TLT; GLD-TLT|EEM,IWM,SPY / T5: GLD-LQD|EEM,IWM,SPY,TLT",
+    "order": [
+      "LQD",
+      "TLT",
+      "IWM",
+      "GLD",
+      "EEM",
+      "SPY"
+    ],
+    "matrix": [
+      [
+        3,
+        5,
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        5,
+        1,
+        2,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        4,
+        4,
+        0,
+        0
+      ],
+      [
+        2,
+        4,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "fit_seconds": 0.09662629998638295,
+    "warnings": [],
+    "vine_json": {
+      "loglik": 2709.389171798449,
+      "nobs_": 1250,
+      "pair copulas": {
+        "tree0": {
+          "pc0": {
+            "fam": "Frank",
+            "ll": 316.50300191480926,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                5.304835940716494
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 0,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc1": {
+            "fam": "Gumbel",
+            "ll": 115.99302700832078,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                1.334001759064925
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 270,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc2": {
+            "fam": "Gumbel",
+            "ll": 1192.1230809972049,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                3.872764327712492
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 180,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc3": {
+            "fam": "Gumbel",
+            "ll": 56.34535080565806,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                1.2136231532839314
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 180,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc4": {
+            "fam": "Gumbel",
+            "ll": 896.9667463914884,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                3.001501515847209
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 180,
+            "vt": [
+              "c",
+              "c"
+            ]
+          }
+        },
+        "tree1": {
+          "pc0": {
+            "fam": "Gumbel",
+            "ll": 48.2259673461859,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                1.1780400325920144
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 0,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc1": {
+            "fam": "Gumbel",
+            "ll": 10.831343584172243,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                1.0663784426433445
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 270,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc2": {
+            "fam": "Gumbel",
+            "ll": 12.67631718253067,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                1.0852724982391049
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 0,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc3": {
+            "fam": "Gumbel",
+            "ll": 28.747757757433533,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                1.1413093155407779
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 90,
+            "vt": [
+              "c",
+              "c"
+            ]
+          }
+        },
+        "tree2": {
+          "pc0": {
+            "fam": "Clayton",
+            "ll": 4.7729552837794325,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                0.06536268282705333
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 0,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc1": {
+            "fam": "Clayton",
+            "ll": 3.817128727247533,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                0.08613949041803942
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 270,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc2": {
+            "fam": "Independence",
+            "ll": 0.0,
+            "nobs": 1250,
+            "npars": 0.0,
+            "par": {
+              "data": null,
+              "shape": [
+                0,
+                0
+              ]
+            },
+            "rot": 0,
+            "vt": [
+              "c",
+              "c"
+            ]
+          }
+        },
+        "tree3": {
+          "pc0": {
+            "fam": "Gumbel",
+            "ll": 4.977707227909811,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                1.0210466132280467
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 180,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc1": {
+            "fam": "Gumbel",
+            "ll": 8.751988739147663,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                1.0660190133226575
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 0,
+            "vt": [
+              "c",
+              "c"
+            ]
+          }
+        },
+        "tree4": {
+          "pc0": {
+            "fam": "Gumbel",
+            "ll": 8.656798832560229,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                1.0408095182370618
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 90,
+            "vt": [
+              "c",
+              "c"
+            ]
+          }
+        }
+      },
+      "structure": {
+        "array": {
+          "d": 6,
+          "data": [
+            [
+              2,
+              3,
+              6,
+              5,
+              6
+            ],
+            [
+              3,
+              6,
+              5,
+              6
+            ],
+            [
+              6,
+              5,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              4
+            ]
+          ],
+          "t": 5
+        },
+        "order": [
+          6,
+          3,
+          5,
+          4,
+          2,
+          1
+        ]
+      },
+      "threshold": 0.0,
+      "var_types": [
+        "c",
+        "c",
+        "c",
+        "c",
+        "c",
+        "c"
+      ]
+    },
+    "t_copula_nu": 3.8216650483053844,
+    "t_copula_loglik": 2904.4718595612694,
+    "gaussian_copula_loglik": 2430.396070287112
+  },
+  "feasibility_windows": [
+    0,
+    36,
+    72,
+    108,
+    144,
+    180
+  ],
+  "all_checks_pass": false,
+  "failed_checks": [
+    "simulated marginal quantiles 1..99 % match window, IWM (max abs diff)"
+  ],
+  "assessment_of_failed_checks": "Only the fixed 0.002 marginal-quantile check fails for IWM, at its 99 % (gain-side) quantile. The Gaussian copula, which shares the empirical marginal and the seed, shows the same gap, and the gap is about one spacing between neighbouring window order statistics; it is a property of the inverse-ECDF marginal with 1,250 points shared by all copula models, not a vine simulation error. Not a blocking problem; threshold unchanged and the failure is reported as is.",
+  "runtime": {
+    "vine_fit_seconds_mean": 0.08906391666581233,
+    "vine_fit_seconds_max": 0.09662629998638295,
+    "vine_sim_seconds_per_100k_mean": 0.577614783323952,
+    "projected_full_walk_forward_200k": {
+      "vine_seconds": 225.21712047978264,
+      "gaussian_t_copulas_seconds": 79.96521778162666,
+      "total_one_run_seconds": 305.1823382614093
+    }
+  },
+  "n_scenarios": 100000
+}

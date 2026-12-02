@@ -1,0 +1,61 @@
+segment,n_days,level,model,expected_exceedances,exceedances,mean_pinball_x1e4,mean_VaR,mean_ES
+US downgrade / euro crisis (2011-07-22..2011-10-03),51,0.95,Gaussian parametric,2.55,5,14.5117,0.017559,0.0221295
+US downgrade / euro crisis (2011-07-22..2011-10-03),51,0.95,Historical simulation,2.55,6,15.2947,0.0160323,0.0252905
+US downgrade / euro crisis (2011-07-22..2011-10-03),51,0.95,Gaussian copula,2.55,5,15.0727,0.016384,0.0257384
+US downgrade / euro crisis (2011-07-22..2011-10-03),51,0.95,Student-t copula,2.55,6,15.2702,0.0161356,0.0261813
+US downgrade / euro crisis (2011-07-22..2011-10-03),51,0.95,Archimedean vine copula,2.55,5,15.0239,0.0164904,0.0267237
+US downgrade / euro crisis (2011-07-22..2011-10-03),51,0.99,Gaussian parametric,0.51,1,4.0331,0.0250131,0.0287196
+US downgrade / euro crisis (2011-07-22..2011-10-03),51,0.99,Historical simulation,0.51,1,3.28982,0.0329345,0.042278
+US downgrade / euro crisis (2011-07-22..2011-10-03),51,0.99,Gaussian copula,0.51,1,3.45657,0.0313482,0.0418145
+US downgrade / euro crisis (2011-07-22..2011-10-03),51,0.99,Student-t copula,0.51,1,3.36864,0.0323151,0.0441554
+US downgrade / euro crisis (2011-07-22..2011-10-03),51,0.99,Archimedean vine copula,0.51,1,3.28721,0.032964,0.0446614
+COVID-19 crash (2020-02-19..2020-03-23),24,0.95,Gaussian parametric,1.2,9,105.916,0.00822402,0.0103887
+COVID-19 crash (2020-02-19..2020-03-23),24,0.95,Historical simulation,1.2,9,105.534,0.00834184,0.0119772
+COVID-19 crash (2020-02-19..2020-03-23),24,0.95,Gaussian copula,1.2,9,104.805,0.00856615,0.0123773
+COVID-19 crash (2020-02-19..2020-03-23),24,0.95,Student-t copula,1.2,9,104.953,0.00852057,0.0125748
+COVID-19 crash (2020-02-19..2020-03-23),24,0.95,Archimedean vine copula,1.2,9,105.277,0.00842071,0.0123358
+COVID-19 crash (2020-02-19..2020-03-23),24,0.99,Gaussian parametric,0.24,8,94.154,0.0117545,0.01351
+COVID-19 crash (2020-02-19..2020-03-23),24,0.99,Historical simulation,0.24,8,86.6843,0.0140857,0.0180887
+COVID-19 crash (2020-02-19..2020-03-23),24,0.99,Gaussian copula,0.24,8,84.1924,0.0148572,0.0182251
+COVID-19 crash (2020-02-19..2020-03-23),24,0.99,Student-t copula,0.24,8,82.9791,0.0152309,0.0188806
+COVID-19 crash (2020-02-19..2020-03-23),24,0.99,Archimedean vine copula,0.24,8,84.0786,0.0148912,0.0182196
+2022 rate shock (2022-01-03..2022-10-12),196,0.95,Gaussian parametric,9.8,27,11.6847,0.0120833,0.0152438
+2022 rate shock (2022-01-03..2022-10-12),196,0.95,Historical simulation,9.8,31,13.3603,0.0103921,0.0183988
+2022 rate shock (2022-01-03..2022-10-12),196,0.95,Gaussian copula,9.8,29,12.5879,0.0111392,0.0179556
+2022 rate shock (2022-01-03..2022-10-12),196,0.95,Student-t copula,9.8,29,12.8433,0.0108686,0.0183762
+2022 rate shock (2022-01-03..2022-10-12),196,0.95,Archimedean vine copula,9.8,29,12.7864,0.010931,0.0178736
+2022 rate shock (2022-01-03..2022-10-12),196,0.99,Gaussian parametric,1.96,7,3.62659,0.0172378,0.0198008
+2022 rate shock (2022-01-03..2022-10-12),196,0.99,Historical simulation,1.96,4,3.28262,0.0196143,0.0353835
+2022 rate shock (2022-01-03..2022-10-12),196,0.99,Gaussian copula,1.96,3,3.11308,0.0211507,0.0316452
+2022 rate shock (2022-01-03..2022-10-12),196,0.99,Student-t copula,1.96,3,3.11673,0.0214147,0.0340047
+2022 rate shock (2022-01-03..2022-10-12),196,0.99,Archimedean vine copula,1.96,3,3.15996,0.0204838,0.0323819
+All listed stress periods,271,0.95,Gaussian parametric,13.55,41,20.562,0.012772,0.0161096
+All listed stress periods,271,0.95,Historical simulation,13.55,46,21.8872,0.0112719,0.0191271
+All listed stress periods,271,0.95,Gaussian copula,13.55,43,21.2223,0.0118984,0.0189262
+All listed stress periods,271,0.95,Student-t copula,13.55,44,21.4573,0.0116518,0.0193313
+All listed stress periods,271,0.95,Archimedean vine copula,13.55,43,21.3986,0.0117549,0.0190487
+All listed stress periods,271,0.99,Gaussian parametric,2.71,16,11.7203,0.0182154,0.0209221
+All listed stress periods,271,0.99,Historical simulation,2.71,13,10.6701,0.0216314,0.0351494
+All listed stress periods,271,0.99,Gaussian copula,2.71,12,10.3582,0.0225124,0.0323704
+All listed stress periods,271,0.99,Student-t copula,2.71,12,10.2368,0.0229184,0.0345756
+All listed stress periods,271,0.99,Archimedean vine copula,2.71,12,10.3501,0.0223372,0.0334386
+Outside listed stress periods,3509,0.95,Gaussian parametric,175.45,105,7.60549,0.0120547,0.0152062
+Outside listed stress periods,3509,0.95,Historical simulation,175.45,126,7.42506,0.0112413,0.0174048
+Outside listed stress periods,3509,0.95,Gaussian copula,175.45,115,7.46654,0.0115354,0.0175189
+Outside listed stress periods,3509,0.95,Student-t copula,175.45,120,7.43609,0.0113782,0.0178696
+Outside listed stress periods,3509,0.95,Archimedean vine copula,175.45,116,7.49173,0.0115272,0.0180579
+Outside listed stress periods,3509,0.99,Gaussian parametric,35.09,37,2.26524,0.0171945,0.0197503
+Outside listed stress periods,3509,0.99,Historical simulation,35.09,20,2.39858,0.0201201,0.0294758
+Outside listed stress periods,3509,0.99,Gaussian copula,35.09,18,2.41806,0.020834,0.0283345
+Outside listed stress periods,3509,0.99,Student-t copula,35.09,18,2.44831,0.0213106,0.0299248
+Outside listed stress periods,3509,0.99,Archimedean vine copula,35.09,18,2.47662,0.0214067,0.0302469
+Full out-of-sample period,3780,0.95,Gaussian parametric,189,146,8.53438,0.0121061,0.015271
+Full out-of-sample period,3780,0.95,Historical simulation,189,172,8.4619,0.0112435,0.0175283
+Full out-of-sample period,3780,0.95,Gaussian copula,189,158,8.45274,0.0115614,0.0176198
+Full out-of-sample period,3780,0.95,Student-t copula,189,164,8.44132,0.0113979,0.0179744
+Full out-of-sample period,3780,0.95,Archimedean vine copula,189,159,8.48876,0.0115435,0.0181289
+Full out-of-sample period,3780,0.99,Gaussian parametric,37.8,53,2.9431,0.0172677,0.0198343
+Full out-of-sample period,3780,0.99,Historical simulation,37.8,33,2.99159,0.0202284,0.0298825
+Full out-of-sample period,3780,0.99,Gaussian copula,37.8,30,2.98731,0.0209544,0.0286239
+Full out-of-sample period,3780,0.99,Student-t copula,37.8,30,3.0067,0.0214259,0.0302582
+Full out-of-sample period,3780,0.99,Archimedean vine copula,37.8,30,3.0411,0.0214734,0.0304757

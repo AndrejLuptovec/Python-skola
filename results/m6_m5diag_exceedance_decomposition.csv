@@ -1,0 +1,11 @@
+comparison,day_type,n_days,contribution_to_mean_diff_x1e4,mean_VaR_diff_on_these_days
+vine - t copula,no exceedance by either model,3750,-0.0253404,-0.000255431
+vine - t copula,both models exceeded,27,0.0322803,-0.000456489
+vine - t copula,only the vine exceeded,3,0.000999883,-0.000826396
+vine - t copula,only the other model exceeded,0,0,
+vine - t copula,TOTAL,3780,0.00793984,-0.00025732
+vine - Gaussian copula,no exceedance by either model,3749,0.0247907,0.000249957
+vine - Gaussian copula,both models exceeded,28,0.0103763,-0.000141496
+vine - Gaussian copula,only the vine exceeded,2,0.00049827,-0.000395869
+vine - Gaussian copula,only the other model exceeded,1,-0.000374021,0.000717919
+vine - Gaussian copula,TOTAL,3780,0.0352912,0.000246839

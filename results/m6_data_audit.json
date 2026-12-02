@@ -1,0 +1,101 @@
+{
+  "source_url": "https://raw.githubusercontent.com/manisahni/marketdata/4621dfc553a5fa52a2e7d6093072f292f0ec47fa/daily_adjclose.csv",
+  "source_commit": "4621dfc553a5fa52a2e7d6093072f292f0ec47fa",
+  "retrieval_date": "2026-11-21",
+  "sha256": "8c671f6422042beee1bb4f2dd1aa380cb7f96b7529b482275fc37e53d826f67d",
+  "same_file_as_milestones_1_5": true,
+  "period": [
+    "2006-01-03",
+    "2025-12-31"
+  ],
+  "price_dates": 5031,
+  "returns": 5030,
+  "calendar_identical_to_four_asset_panel": true,
+  "all_tickers_available_before_period_start": true,
+  "tickers": {
+    "SPY": {
+      "first_valid_date_in_file": "2004-01-02",
+      "last_valid_date_in_file": "2026-11-16",
+      "missing_prices_in_period": 0,
+      "nonpositive_prices_in_period": 0,
+      "zero_returns": 13,
+      "longest_run_of_identical_prices": 1,
+      "min_return": -0.10942364824465423,
+      "date_min_return": "2020-03-16",
+      "max_return": 0.14519795975117256,
+      "date_max_return": "2008-10-13",
+      "abs_returns_above_20pct": 0,
+      "annualised_volatility": 0.1938606611011133
+    },
+    "EEM": {
+      "first_valid_date_in_file": "2004-01-02",
+      "last_valid_date_in_file": "2026-11-16",
+      "missing_prices_in_period": 0,
+      "nonpositive_prices_in_period": 0,
+      "zero_returns": 36,
+      "longest_run_of_identical_prices": 1,
+      "min_return": -0.16166195871232403,
+      "date_min_return": "2008-10-15",
+      "max_return": 0.2276987243414561,
+      "date_max_return": "2008-10-13",
+      "abs_returns_above_20pct": 2,
+      "annualised_volatility": 0.27953431495373443
+    },
+    "TLT": {
+      "first_valid_date_in_file": "2004-01-02",
+      "last_valid_date_in_file": "2026-11-16",
+      "missing_prices_in_period": 0,
+      "nonpositive_prices_in_period": 0,
+      "zero_returns": 22,
+      "longest_run_of_identical_prices": 1,
+      "min_return": -0.06668245014905327,
+      "date_min_return": "2020-03-17",
+      "max_return": 0.07519523253696536,
+      "date_max_return": "2020-03-20",
+      "abs_returns_above_20pct": 0,
+      "annualised_volatility": 0.1489522325271963
+    },
+    "GLD": {
+      "first_valid_date_in_file": "2004-11-18",
+      "last_valid_date_in_file": "2026-11-16",
+      "missing_prices_in_period": 0,
+      "nonpositive_prices_in_period": 0,
+      "zero_returns": 17,
+      "longest_run_of_identical_prices": 1,
+      "min_return": -0.08780826164240896,
+      "date_min_return": "2013-04-15",
+      "max_return": 0.11290529869898025,
+      "date_max_return": "2008-09-17",
+      "abs_returns_above_20pct": 0,
+      "annualised_volatility": 0.17876067026674156
+    },
+    "IWM": {
+      "first_valid_date_in_file": "2004-01-02",
+      "last_valid_date_in_file": "2026-11-16",
+      "missing_prices_in_period": 0,
+      "nonpositive_prices_in_period": 0,
+      "zero_returns": 10,
+      "longest_run_of_identical_prices": 1,
+      "min_return": -0.13266921933296605,
+      "date_min_return": "2020-03-16",
+      "max_return": 0.09149141873180522,
+      "date_max_return": "2020-03-24",
+      "abs_returns_above_20pct": 0,
+      "annualised_volatility": 0.24494318039566662
+    },
+    "LQD": {
+      "first_valid_date_in_file": "2004-01-02",
+      "last_valid_date_in_file": "2026-11-16",
+      "missing_prices_in_period": 0,
+      "nonpositive_prices_in_period": 0,
+      "zero_returns": 51,
+      "longest_run_of_identical_prices": 1,
+      "min_return": -0.0911105947308033,
+      "date_min_return": "2008-09-29",
+      "max_return": 0.09767680167376769,
+      "date_max_return": "2008-09-30",
+      "abs_returns_above_20pct": 0,
+      "annualised_volatility": 0.0868624394226538
+    }
+  }
+}

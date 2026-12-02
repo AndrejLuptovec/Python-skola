@@ -1,0 +1,93 @@
+{
+  "sample": "OUT-OF-SAMPLE, one-day-ahead; ROBUSTNESS CHECK of the portfolio dimension; vine comparisons remain an EXPLORATORY EXTENSION",
+  "portfolio": {
+    "SPY": 0.32,
+    "EEM": 0.16,
+    "TLT": 0.16,
+    "GLD": 0.16,
+    "IWM": 0.1,
+    "LQD": 0.1
+  },
+  "data_sha256": "8c671f6422042beee1bb4f2dd1aa380cb7f96b7529b482275fc37e53d826f67d",
+  "first_forecast_date": "2010-12-21",
+  "last_forecast_date": "2025-12-31",
+  "n_forecasts": 3780,
+  "n_windows": 181,
+  "forecast_dates_fits_windows_seeds_identical_to_four_asset_run": true,
+  "n_scenarios_per_window": {
+    "copulas": 200000,
+    "vine": 200000
+  },
+  "vine_specification": {
+    "library": "pyvinecopulib 1.0.1",
+    "families": [
+      "indep",
+      "clayton",
+      "gumbel",
+      "frank"
+    ],
+    "same_as_milestone5": true,
+    "pair_copulas_per_vine": 15,
+    "trees": 5
+  },
+  "t_copula_nu_bound_warnings": [],
+  "vine_fit_warnings": [],
+  "vine_n_windows_with_warnings": 0,
+  "vine_n_parameters_at_bound": 0,
+  "vine_n_distinct_structures": 18,
+  "vine_family_counts_all_trees": {
+    "gumbel": 1662,
+    "clayton": 197,
+    "frank": 242,
+    "independence": 614
+  },
+  "vine_minus_t_loglik": {
+    "count": 181.0,
+    "mean": -140.64667111746405,
+    "std": 65.38765823705242,
+    "min": -322.525592576515,
+    "25%": -175.18785362359085,
+    "50%": -136.13370277344347,
+    "75%": -83.36213330205237,
+    "max": -50.547362259950205
+  },
+  "max_clamped_share": {
+    "copulas": 0.001915,
+    "vine": 0.001865
+  },
+  "runtime_seconds": {
+    "gaussian_hs": 0.05863350001163781,
+    "gaussian_t_copulas": 81.90554149998934,
+    "vine": 225.1309700999991,
+    "seed_sensitivity_rerun": 307.7090457000013,
+    "vine_fit_mean": 0.08721574696179,
+    "vine_sim_mean_200k": 1.1509356464087919
+  },
+  "seed_sensitivity": {
+    "alternative_base_seed": 21261121,
+    "vine_fits_identical": true,
+    "max_abs_var99_change": {
+      "gcop": 0.0008695841179265432,
+      "tcop": 0.0008123166366777179,
+      "vcop": 0.000931009295740616
+    }
+  },
+  "bootstrap": {
+    "type": "moving block, non-circular",
+    "block_length": 20,
+    "resamples": 2000,
+    "seed": 20261122,
+    "across_portfolio": "same block indices for both portfolios (paired), statistic = change in relative score difference"
+  },
+  "example_dates": {
+    "2014-07-15": "calm day (first trading day on/after 15 July)",
+    "2017-07-17": "calm day (first trading day on/after 15 July)",
+    "2018-02-05": "stress day (named market event)",
+    "2019-07-15": "calm day (first trading day on/after 15 July)",
+    "2020-03-12": "stress day (named market event)",
+    "2020-03-16": "stress day (named market event)",
+    "2022-09-13": "stress day (named market event)",
+    "2023-07-17": "calm day (first trading day on/after 15 July)",
+    "2025-04-04": "stress day (named market event)"
+  }
+}

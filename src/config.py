@@ -102,3 +102,16 @@ VINE_FEASIBILITY_WINDOWS: tuple[int, ...] = (0, 36, 72, 108, 144, 180)
 VINE_EXAMPLE_STRESS_DAYS: tuple[str, ...] = (
     "2018-02-05", "2020-03-12", "2020-03-16", "2022-09-13", "2025-04-04")
 VINE_EXAMPLE_CALM_YEARS: tuple[int, ...] = (2014, 2017, 2019, 2023)
+
+# --- Milestone 6: portfolio-dimension robustness check (fixed before running it) --
+# Six-asset portfolio, pre-specified by the research team: the original four
+# weights are scaled proportionally to 80 % and IWM / LQD take 10 % each.
+# NOT optimised on any result. Everything else (data file and checksum, period,
+# window, refits, levels, marginals, seeds, scenario counts, vine specification,
+# bootstrap, example dates) is inherited unchanged from Milestones 1-5.
+# The four-asset portfolio above remains the main experiment.
+M6_TICKERS: tuple[str, ...] = ("SPY", "EEM", "TLT", "GLD", "IWM", "LQD")
+M6_WEIGHTS: dict[str, float] = {"SPY": 0.32, "EEM": 0.16, "TLT": 0.16, "GLD": 0.16,
+                                "IWM": 0.10, "LQD": 0.10}
+M6_ORIGINAL_SHARE = 0.80           # share of the portfolio kept by the original four ETFs
+M6_FEASIBILITY_WINDOWS: tuple[int, ...] = VINE_FEASIBILITY_WINDOWS

@@ -20,6 +20,11 @@ specification is in [`PROJECT_SPEC.md`](PROJECT_SPEC.md) (v1.0, unchanged).
   extension**. It is waiting for scientific review. The final report has not
   been drafted yet. A summary for the auditor is in
   [`MILESTONE5_HANDOFF.md`](MILESTONE5_HANDOFF.md).
+* **Milestone 6 is complete.** It is a robustness check that repeats the
+  five-model comparison on a pre-specified six-asset portfolio (adding IWM and
+  LQD), plus a descriptive diagnosis of why the vine did not win. The
+  four-asset portfolio stays the main experiment. See the section
+  "Milestone 6" below. It is waiting for scientific review.
 
 ---
 
@@ -35,7 +40,10 @@ python -m src.run_milestone3    # Milestone 3 out-of-sample backtest, 4 models (
 python -m src.run_milestone4    # Milestone 4 EWMA overlay robustness check (~10 s)
 python -m src.run_milestone5_feasibility  # Milestone 5 vine feasibility on fixed windows (~20 s)
 python -m src.run_milestone5    # Milestone 5 vine out-of-sample backtest + seed re-run (~4 min)
-python -m pytest                # 86 tests: data, formulas, no-leakage, copulas, scoring, EWMA, vine
+python -m src.run_milestone6_feasibility  # Milestone 6 six-asset feasibility on fixed windows (~30 s)
+python -m src.run_milestone6    # Milestone 6 six-asset out-of-sample backtest + seed re-run (~10 min)
+python -m src.run_milestone6_vine_diagnostics  # Milestone 6 diagnosis of the Milestone 5 vine (~5 s)
+python -m pytest                # 101 tests: data, formulas, no-leakage, copulas, scoring, EWMA, vine, six assets
 ```
 
 Run all commands from the repository root. `run_milestone1` has no random
@@ -861,6 +869,338 @@ panel B shows the COVID-19 crash day by day.
    was run, and no vine variant was tried or chosen based on out-of-sample
    results.
 
+## Milestone 6: portfolio-dimension robustness check (six assets)
+
+> **Status: robustness check, not a new main result.** The four-asset
+> portfolio stays the main experiment. Every Milestone 1–5 file is unchanged:
+> `results/m6_preserved_outputs_manifest.json` stores their SHA-256 and
+> `tests/test_m6.py` checks it. All vine comparisons remain an **exploratory
+> extension**.
+
+**Question.** Do the relative results of the Gaussian, Student-t and
+Archimedean vine copulas change when the portfolio grows from four to six
+assets? A second, diagnostic part asks why the vine did not win in
+Milestone 5.
+
+### Portfolio and data (fixed before running, `config.M6_*`)
+
+| ETF | asset class | weight |
+|---|---|---:|
+| SPY | US large caps | 32 % |
+| EEM | emerging markets | 16 % |
+| TLT | long US Treasuries | 16 % |
+| GLD | gold | 16 % |
+| IWM | US small caps | 10 % |
+| LQD | investment-grade corporate bonds | 10 % |
+
+**How the weights were set.** The original four weights were scaled to 80 %
+of the portfolio, and the two new ETFs take 10 % each. The weights were
+neither optimised nor changed after any result was seen.
+
+**Data (`results/m6_data_audit.json`).**
+
+* **Source.** IWM and LQD are columns of the *same* pinned source file as
+  Milestones 1–5: the same upstream commit `4621dfc`, the same SHA-256
+  `8c671f64…`, and the same retrieval date. No new data source was needed.
+* **Availability.** Both ETFs have prices in the file from 2004-01-02, before
+  the period starts.
+* **Validation.** The same rules as before (`data.validate_prices`): no
+  missing, non-positive or non-finite prices in 2006-01-03 … 2025-12-31, and
+  nothing filled.
+* **Calendar.** The trading calendar is identical to the four-asset panel
+  (5,031 price dates, 5,030 returns).
+* **Original series.** The four original return series are bit-identical to
+  Milestone 1.
+* **Other checks.** There are no runs of identical prices. No daily move of
+  IWM or LQD exceeds 20 %.
+
+### Protocol
+
+The protocol is identical to Milestones 3 and 5. All five models were
+re-estimated on the six-asset returns, because the forecasts of the
+four-asset portfolio cannot be reused.
+
+* **Calendar and windows:** the same 3,780 forecast dates
+  (2010-12-21 … 2025-12-31), 181 monthly refits, and 1,250 strictly earlier
+  returns per fit.
+* **Simulation inputs:** the same empirical marginals, window seeds and
+  common random numbers.
+* **Copula models:** 200,000 scenarios per refit for the Gaussian, t and vine
+  copulas.
+* **Vine specification:** unchanged from Milestone 5. With six assets the vine
+  has 5 trees and 15 pair copulas.
+
+`run_milestone6` asserts that the dates, fit days, windows and seeds equal
+those of the four-asset run.
+
+### Step 1: feasibility (`python -m src.run_milestone6_feasibility`, IN-SAMPLE, ~30 s)
+
+**Windows:** the first window (2006-01-04 … 2010-12-20) and windows
+0/36/72/108/144/180, each with 100,000 scenarios.
+
+**Results.**
+
+* **The vine is reliably estimable from 1,250 observations.**
+  * Every vine has 15 pair copulas from the allowed families.
+  * There are no warnings and no parameter at a bound.
+  * A fit takes under 0.1 s.
+* **Simulation checks.**
+  * Uniform margins (KS test).
+  * Simulated vs fitted Kendall τ for the tree-1 pairs.
+  * All 15 pairwise τ within 0.047 of the window.
+  * Determinism and common random numbers.
+* **One fixed check fails.** It is the marginal-quantile check (|Δ| < 0.002)
+  for IWM at its 99 % gain-side quantile, with |Δ| = 0.0023.
+  * The Gaussian copula, which uses the same marginal and the same seed, has
+    the same gap (0.0025).
+  * The gap is about 1.5 spacings between neighbouring order statistics.
+  * It is therefore a property of the inverse-ECDF marginal that all copulas
+    share, not a vine error.
+  * The threshold was not changed. The failure is recorded in
+    `m6_feasibility_simulation_checks.csv` and `m6_feasibility_metadata.json`.
+* **First window (in-sample) at 99 %.**
+
+  | model | VaR | ES | MC s.e. of VaR |
+  |---|---:|---:|---:|
+  | Gaussian copula | 3.15 % | 4.21 % | 0.03 pp |
+  | Student-t copula | 3.24 % | 4.39 % | 0.03 pp |
+  | Archimedean vine | 3.32 % | 4.50 % | 0.04 pp |
+
+* **Projected runtime:** about 5 min per walk-forward, so the full run kept
+  200,000 scenarios.
+
+### Step 2: out-of-sample results (`python -m src.run_milestone6`, ~10 min)
+
+**Fit diagnostics.**
+
+* **t-copula:** 0 bound warnings.
+* **Vine:** 0 warnings, 0 parameters at a bound, and 18 distinct structures.
+* **Pair copulas selected** (2,715 in total):
+
+  | family | count |
+  |---|---:|
+  | Gumbel | 1,662 |
+  | Independence | 614 |
+  | Frank | 242 |
+  | Clayton | 197 |
+
+* **Tree-1 edges:**
+
+  | edge | family selected | windows | median λ_L |
+  |---|---|---:|---:|
+  | SPY–IWM | Gumbel 180° | 181 of 181 | 0.74 |
+  | SPY–EEM | Gumbel 180° | 177 of 181 | 0.62 |
+  | TLT–LQD | Gumbel 180° | 147 of 181 | — |
+  | SPY–TLT | Gumbel 270° | 104 of 104 windows in tree 1 | — |
+
+  TLT–LQD is Frank in the other 34 windows.
+
+**Coverage and pinball loss, six-asset portfolio** (`m6_backtest_summary_oos.csv`,
+`m6_pinball_mean_oos.csv`). Expected 99 % exceedances: 37.8.
+
+| model | 99 % exc. | Kupiec p | Christoffersen p | pinball 99 % ×10⁻⁴ | pinball 95 % ×10⁻⁴ | mean VaR99 | mean ES99 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Gaussian parametric | 53 | 0.019 | <0.001 | 2.943 | 8.534 | 1.73 % | 1.98 % |
+| Historical simulation | 33 | 0.423 | <0.001 | 2.992 | 8.462 | 2.02 % | 2.99 % |
+| Gaussian copula | 30 | 0.186 | <0.001 | 2.987 | 8.453 | 2.10 % | 2.86 % |
+| Student-t copula | 30 | 0.186 | <0.001 | 3.007 | 8.441 | 2.14 % | 3.03 % |
+| Archimedean vine | 30 | 0.186 | <0.001 | **3.041** | 8.489 | 2.15 % | 3.05 % |
+
+**Paired 99 % pinball comparisons, six-asset portfolio**
+(`m6_pinball_comparisons_oos.csv`). Moving-block bootstrap, block 20, 2,000
+resamples.
+
+| comparison | diff ×10⁻⁴ | 95 % CI | relative | p |
+|---|---:|---|---:|---:|
+| vine − Gaussian copula | +0.054 | [+0.028, +0.076] | +1.8 % | <0.001 |
+| vine − Student-t copula | +0.034 | [+0.010, +0.061] | +1.1 % | 0.009 |
+| Student-t − Gaussian copula (context) | +0.019 | [−0.000, +0.035] | +0.6 % | 0.031 |
+
+At 95 % the vine is also worse than both copulas (+0.4 % and +0.6 %,
+p ≤ 0.002).
+
+### Four-asset vs six-asset comparison
+
+Sources: `m6_four_vs_six_asset_model_performance.csv` and
+`m6_four_vs_six_asset_relative_comparisons.csv`.
+
+**How to read it.** The portfolios differ in composition *and* loss scale, so
+absolute pinball scores are **not** compared across them. Models are compared
+within each portfolio, and then the *relative* differences are compared. The
+change of a relative difference is bootstrapped with the same blocks for both
+portfolios, since the dates are the same.
+
+| 99 % VaR | 4-asset (main) | 6-asset (robustness) | change, 95 % CI |
+|---|---|---|---|
+| exceedances: Gauss / t / vine copula | 29 / 27 / 30 | 30 / 30 / 30 | — |
+| pinball rank of the vine among 5 models | 5th | 5th | — |
+| vine − Gaussian copula, relative | +1.2 % (p < 0.001) | +1.8 % (p < 0.001) | +0.6 pp [−0.1, +1.4], p = 0.12 |
+| vine − Student-t copula, relative | +0.3 % (p = 0.48) | +1.1 % (p = 0.009) | +0.9 pp [+0.2, +1.7], p = 0.02 |
+| Student-t − Gaussian copula, relative | +0.9 % (p = 0.002) | +0.6 % (p = 0.031) | −0.3 pp [−0.6, +0.04], p = 0.09 |
+
+**What this shows.**
+
+* **The ranking does not reverse.**
+  * In both portfolios the vine has the highest (worst) 99 % pinball loss of
+    the three copulas.
+  * The Gaussian copula scores better than the t-copula in both.
+  * Coverage of the three copulas is almost identical (29–30 exceedances,
+    all Kupiec p > 0.05).
+* **With six assets the vine's disadvantage is larger, not smaller.**
+  * Against the t-copula it moves from "statistically level" to
+    "significantly worse".
+  * The change against the t-copula is itself borderline significant
+    (p = 0.02).
+  * The change against the Gaussian copula is not (p = 0.12).
+* **Where the six-asset gap comes from.**
+  * It arises mostly *outside* the listed stress periods: vine 2.477 vs t
+    2.448 vs Gaussian 2.418 (99 % pinball ×10⁻⁴,
+    `m6_stress_period_performance_oos.csv`).
+  * In 2023–2025 the vine VaR is the highest of the three (fig12, panel A).
+  * In the COVID crash all three copulas had 8 exceedances in 24 days.
+* **Caveats.**
+  * The experiment changes composition and dimension together. It is **not**
+    evidence of a pure "number of assets" effect.
+  * Many comparisons were run and the p-values are not adjusted for
+    multiplicity.
+  * The economic size of all differences is small: 1–2 % of the score.
+
+**Monte Carlo seed** (`m6_seed_sensitivity_oos.csv`). The vine and both
+copulas were re-run with the alternative base seed.
+
+* Exceedances change by at most 1, and mean pinball scores by less than 0.3 %.
+* All three paired conclusions are unchanged. For example, vine − t at 99 %
+  has p = 0.0025 with the alternative seed, against 0.0085 with the main seed.
+* The vine fits are identical, because fitting uses no random numbers.
+
+### Concrete daily forecasts (`m6_daily_forecast_examples.csv`, `fig12`)
+
+The dates are the same pre-specified ones as in Milestone 5. Every forecast
+used only data up to the day before its refit.
+
+| date | type | data up to | Gauss. param. | HS | Gauss. cop. | t cop. | vine | realised loss (6-asset) | realised loss (4-asset) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2014-07-15 | calm | 2014-06-30 | 1.53 % | 1.83 % | 1.88 % | 1.94 % | 1.93 % | 0.36 % | 0.32 % |
+| 2017-07-17 | calm | 2017-06-30 | 1.17 % | 1.28 % | 1.33 % | 1.40 % | 1.33 % | −0.07 % | −0.05 % |
+| 2018-02-05 | stress | 2018-01-31 | 1.14 % | 1.28 % | 1.32 % | 1.35 % | 1.30 % | **2.09 %** | 2.13 % |
+| 2019-07-15 | calm | 2019-06-28 | 1.18 % | 1.39 % | 1.42 % | 1.45 % | 1.40 % | −0.13 % | −0.20 % |
+| 2020-03-12 | stress | 2020-02-28 | 1.18 % | 1.43 % | 1.51 % | 1.54 % | 1.51 % | **6.78 %** | 6.50 % |
+| 2020-03-16 | stress | 2020-02-28 | 1.18 % | 1.43 % | 1.51 % | 1.54 % | 1.51 % | **6.11 %** | 5.81 % |
+| 2022-09-13 | stress | 2022-08-31 | 1.81 % | 2.07 % | 2.19 % | 2.24 % | 2.13 % | **2.52 %** | 2.57 % |
+| 2023-07-17 | calm | 2023-06-30 | 1.92 % | 2.01 % | 2.26 % | 2.29 % | 2.51 % | −0.27 % | −0.19 % |
+| 2025-04-04 | stress | 2025-03-31 | 1.66 % | 1.79 % | 1.87 % | 1.91 % | 1.97 % | **3.42 %** | 3.70 % |
+
+Bold losses are exceeded by **every** model. Adding IWM and LQD did not change
+what matters most: on 12 and 16 March 2020 every model forecast a 99 % VaR of
+about 1.2–1.5 %, and the portfolio lost 6–7 %.
+
+### Why did the vine not win in Milestone 5? (`python -m src.run_milestone6_vine_diagnostics`)
+
+This part only describes the **existing** Milestone 3–5 results, plus the
+six-asset fits above. Nothing was re-estimated. All files are
+`results/m6_m5diag_*.csv`, and the key numbers are in
+`m6_m5diag_observations.csv`.
+
+**Observations (computed).**
+
+1. **In-window fit.**
+   * The vine's log-likelihood is below the t-copula's in **181 of 181**
+     windows for the four-asset portfolio, with a median of −59 and a range
+     of −135 to −17.
+   * Its BIC is worse in all 181 windows.
+   * With six assets the gap widens: median −136 and 0 of 181 windows better.
+   * Every likelihood is computed on the same pseudo-observations.
+   * The t-copula's R comes from Kendall-τ inversion, not full MLE, so its
+     likelihood is if anything understated.
+   * The vine fits better than the Gaussian copula in every window.
+2. **Families** (four-asset portfolio, 1,086 pair copulas).
+   * Gumbel (any rotation) makes up 77 %, and 82 % of pair copulas have tail
+     dependence in some corner.
+   * SPY–EEM is survival Gumbel (joint-crash tail) in 177 of 181 windows. Its
+     median λ_L is 0.62, against 0.38 for the t-copula's symmetric λ.
+3. **Did asymmetry help in extreme losses?** Mostly not.
+   * Despite the stronger SPY–EEM crash tail, the vine's portfolio 99 % VaR
+     is *below* the t-copula's on 66 % of days, by −0.026 pp on average.
+   * Across windows, the vine's extra SPY–EEM lower-tail dependence over the
+     t-copula is unrelated to its VaR difference against the t-copula
+     (correlation −0.06).
+   * Decomposing the vine − t pinball difference
+     (`m6_m5diag_exceedance_decomposition.csv`):
+
+     | days | number | contribution ×10⁻⁴ |
+     |---|---:|---:|
+     | neither model exceeded | 3,750 | −0.025 (vine better) |
+     | both models exceeded | 27 | +0.032 (vine worse) |
+
+     The whole t-copula advantage comes from those 27 crash days, where the
+     vine VaR was slightly lower.
+4. **Sudden crises.** The vine's deficit against the t-copula is concentrated
+   in the COVID crash.
+
+   | period | vine − t, 99 % pinball ×10⁻⁴ |
+   |---|---:|
+   | COVID crash | +0.91 |
+   | outside the listed stress periods | −0.002 |
+
+   By calendar year the vine beats the t-copula in 7 of 16 years and the
+   Gaussian copula in 6 of 16.
+5. **Size of the dependence effect vs the miss.**
+   * On the 27 days where the loss exceeded all three copula VaRs, the three
+     VaRs differed by only 0.055 pp on average.
+   * On those days the loss exceeded the highest VaR by 1.04 pp on average.
+   * Over all days the mean |vine − t| VaR difference is 0.06 pp. The
+     Milestone 4 EWMA overlay moved the t-copula VaR by 0.75 pp on average.
+6. **Losses the simulation could not produce.**
+   * On 2020-03-12, 2020-03-16 and 2020-03-18 the realised loss was above
+     the *largest loss any copula could simulate*. That limit is the
+     comonotone worst case of the clamped marginals, 4.6 % for that window.
+   * On those days recent volatility was 2.9–4.9 times the 1,250-day window
+     average (Milestone 4 scaling factor).
+
+**Possible explanations (hypotheses, not tested here; no causal claim).**
+
+* **One-parameter Archimedean families may fit worse than the t-copula's
+  joint elliptical structure** (observation 1).
+  * A one-parameter Archimedean pair copula has its tail in one corner and
+    ties tail strength to τ.
+  * Higher trees often fall back to Independence or Frank, so the vine may
+    give up tail dependence the t-copula keeps in every pair.
+  * This fits observation 3, but no alternative family set was estimated.
+* **Time-varying volatility and the clamped empirical marginals affect all
+  copulas alike and are much larger** than the dependence effect
+  (observations 5 and 6).
+  * With 1,250 unfiltered returns, all copula VaRs react slowly.
+  * The choice of copula moves VaR by hundredths of a percentage point,
+    while the misses are about one percentage point.
+  * This is consistent with Milestone 4, where a common EWMA overlay improved
+    the 99 % pinball of all four models by 12–21 %.
+* **Sequential BIC selection** chooses pair copulas one at a time by
+  in-window fit. Better in-window tail asymmetry need not translate into
+  better one-day-ahead VaR in out-of-window crashes.
+
+### Limitations of Milestone 6
+
+* **It is a robustness check of a design choice, not a new hypothesis test.**
+  Composition and dimension change together, and there is one alternative
+  portfolio. Conclusions cannot be generalised to "more assets".
+* **The inherited limitations stay.** Returns are unfiltered, the 1,250-day
+  window adapts slowly, and the marginals are clamped to the window extremes.
+  The Christoffersen test rejects independence for every model.
+* **The p-values are not adjusted for multiplicity.** Many comparisons were
+  run (2 portfolios × 2 levels × several model pairs). The vine results are
+  exploratory.
+* **The diagnostic part is descriptive.** Any explanation would need its own
+  pre-registered test.
+* **The one failed feasibility check** (the IWM marginal-quantile threshold)
+  is a property of the shared empirical marginal and is reported as is.
+* **What was not done.** As instructed, there are no new copula families,
+  GARCH, EVT or other models, and the academic document was not edited.
+
+**Suggested use in the paper (15-page limit).** One small table: the 4- vs
+6-asset table above. One short paragraph in the discussion. fig12 is optional.
+
+---
+
 ## Repository layout
 
 ```
@@ -884,6 +1224,10 @@ src/run_milestone3.py      Milestone 3: out-of-sample comparison of all four mod
 src/run_milestone4.py      Milestone 4: EWMA overlay robustness check
 src/run_milestone5_feasibility.py  Milestone 5: vine feasibility on fixed windows (in-sample)
 src/run_milestone5.py      Milestone 5: vine out-of-sample walk-forward, five-model comparison
+src/m6.py                  Milestone 6: six-asset data loading/audit, weight check, preservation manifest
+src/run_milestone6_feasibility.py  Milestone 6: six-asset feasibility on fixed windows (in-sample)
+src/run_milestone6.py      Milestone 6: six-asset out-of-sample walk-forward, 4- vs 6-asset comparison
+src/run_milestone6_vine_diagnostics.py  Milestone 6: why the Milestone 5 vine did not win (descriptive)
 notebooks/                 analysis notebook (percent format)
 tests/                     pytest suite
 results/                   generated tables (CSV/JSON)

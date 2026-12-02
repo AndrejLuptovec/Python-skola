@@ -1,0 +1,21 @@
+portfolio,weights,level,model,expected_exceedances,exceedances,kupiec_p,christoffersen_ind_p,mean_VaR,mean_ES,mean_pinball_x1e4,pinball_relative_to_gaussian_copula,pinball_rank_within_portfolio
+4-asset (main),SPY 40 / EEM 20 / TLT 20 / GLD 20,0.95,Gaussian parametric,189,146,0.000846746,1.09283e-05,0.0123186,0.0155388,8.56433,0.00916397,5
+4-asset (main),SPY 40 / EEM 20 / TLT 20 / GLD 20,0.95,Historical simulation,189,172,0.197944,6.35218e-07,0.0114294,0.0177591,8.45923,-0.00322038,1
+4-asset (main),SPY 40 / EEM 20 / TLT 20 / GLD 20,0.95,Gaussian copula,189,157,0.0140096,2.39383e-05,0.0118383,0.0181496,8.48656,0,3
+4-asset (main),SPY 40 / EEM 20 / TLT 20 / GLD 20,0.95,Student-t copula,189,160,0.0263921,2.94437e-06,0.0116859,0.0184719,8.46828,-0.00215438,2
+4-asset (main),SPY 40 / EEM 20 / TLT 20 / GLD 20,0.95,Archimedean vine copula,189,161,0.0322074,8.95243e-07,0.0117444,0.018385,8.4946,0.000947522,4
+4-asset (main),SPY 40 / EEM 20 / TLT 20 / GLD 20,0.99,Gaussian parametric,37.8,52,0.02808,4.64583e-06,0.0175705,0.020182,2.91182,-0.0168824,1
+4-asset (main),SPY 40 / EEM 20 / TLT 20 / GLD 20,0.99,Historical simulation,37.8,35,0.643014,1.09641e-05,0.0204184,0.0298977,2.9378,-0.00810997,2
+4-asset (main),SPY 40 / EEM 20 / TLT 20 / GLD 20,0.99,Gaussian copula,37.8,29,0.133622,4.6189e-05,0.0215383,0.0297185,2.96182,0,3
+4-asset (main),SPY 40 / EEM 20 / TLT 20 / GLD 20,0.99,Student-t copula,37.8,27,0.0628081,2.47858e-05,0.0220425,0.0311211,2.98917,0.00923465,4
+4-asset (main),SPY 40 / EEM 20 / TLT 20 / GLD 20,0.99,Archimedean vine copula,37.8,30,0.185934,6.19259e-05,0.0217851,0.0307821,2.99711,0.0119154,5
+6-asset (robustness),SPY 32 / EEM 16 / TLT 16 / GLD 16 / IWM 10 / LQD 10,0.95,Gaussian parametric,189,146,0.000846746,1.09283e-05,0.0121061,0.015271,8.53438,0.00965858,5
+6-asset (robustness),SPY 32 / EEM 16 / TLT 16 / GLD 16 / IWM 10 / LQD 10,0.95,Historical simulation,189,172,0.197944,0.000103627,0.0112435,0.0175283,8.4619,0.0010844,3
+6-asset (robustness),SPY 32 / EEM 16 / TLT 16 / GLD 16 / IWM 10 / LQD 10,0.95,Gaussian copula,189,158,0.0174075,2.88996e-05,0.0115614,0.0176198,8.45274,0,2
+6-asset (robustness),SPY 32 / EEM 16 / TLT 16 / GLD 16 / IWM 10 / LQD 10,0.95,Student-t copula,189,164,0.0565151,2.47044e-05,0.0113979,0.0179744,8.44132,-0.00135095,1
+6-asset (robustness),SPY 32 / EEM 16 / TLT 16 / GLD 16 / IWM 10 / LQD 10,0.95,Archimedean vine copula,189,159,0.0214986,9.38105e-06,0.0115435,0.0181289,8.48876,0.00426112,4
+6-asset (robustness),SPY 32 / EEM 16 / TLT 16 / GLD 16 / IWM 10 / LQD 10,0.99,Gaussian parametric,37.8,53,0.0191474,6.10583e-06,0.0172677,0.0198343,2.9431,-0.0147987,1
+6-asset (robustness),SPY 32 / EEM 16 / TLT 16 / GLD 16 / IWM 10 / LQD 10,0.99,Historical simulation,37.8,33,0.422535,0.000140147,0.0202284,0.0298825,2.99159,0.00143323,3
+6-asset (robustness),SPY 32 / EEM 16 / TLT 16 / GLD 16 / IWM 10 / LQD 10,0.99,Gaussian copula,37.8,30,0.185934,6.19259e-05,0.0209544,0.0286239,2.98731,0,2
+6-asset (robustness),SPY 32 / EEM 16 / TLT 16 / GLD 16 / IWM 10 / LQD 10,0.99,Student-t copula,37.8,30,0.185934,6.19259e-05,0.0214259,0.0302582,3.0067,0.00648866,4
+6-asset (robustness),SPY 32 / EEM 16 / TLT 16 / GLD 16 / IWM 10 / LQD 10,0.99,Archimedean vine copula,37.8,30,0.185934,6.19259e-05,0.0214734,0.0304757,3.0411,0.0180055,5

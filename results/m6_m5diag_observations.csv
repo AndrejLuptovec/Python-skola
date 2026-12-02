@@ -1,0 +1,32 @@
+observation,value,description
+[4-asset (main)] windows where vine log-lik > t-copula log-lik,0 of 181,"same pseudo-observations; t-copula R by Kendall-tau inversion (not full MLE), so its log-likelihood is if anything understated"
+"[4-asset (main)] vine - t log-lik, median [min, max]","-59.0 [-135.2, -16.6]","in-window fit, per refit"
+[4-asset (main)] windows where vine BIC < t-copula BIC,0 of 181,lower BIC = better penalised fit
+[4-asset (main)] windows where vine log-lik > Gaussian copula log-lik,181 of 181,in-window fit
+[6-asset (robustness)] windows where vine log-lik > t-copula log-lik,0 of 181,"same pseudo-observations; t-copula R by Kendall-tau inversion (not full MLE), so its log-likelihood is if anything understated"
+"[6-asset (robustness)] vine - t log-lik, median [min, max]","-136.1 [-322.5, -50.5]","in-window fit, per refit"
+[6-asset (robustness)] windows where vine BIC < t-copula BIC,0 of 181,lower BIC = better penalised fit
+[6-asset (robustness)] windows where vine log-lik > Gaussian copula log-lik,181 of 181,in-window fit
+share of pair copulas with tail dependence in some corner (all trees),82.4%,Gumbel/Clayton (any rotation)
+share of Gumbel (any rotation) among all pair copulas,76.9%,
+vine 99 % VaR higher than t copula VaR,34.0% of days; mean diff -0.026 pp,a higher VaR costs pinball loss on the ~99 % of days without an exceedance
+vine 99 % VaR higher than Gaussian copula VaR,51.8% of days; mean diff +0.025 pp,a higher VaR costs pinball loss on the ~99 % of days without an exceedance
+years in which vine has lower 99 % pinball than t copula,7 of 16,
+years in which vine has lower 99 % pinball than Gaussian copula,6 of 16,
+"99 % pinball x1e4, 2022 rate shock (2022-01-03..2022-10-12): vine - t | vine - Gaussian",+0.066 | +0.037,from m5_stress_period_performance_oos.csv
+"99 % pinball x1e4, All listed stress periods: vine - t | vine - Gaussian",+0.139 | +0.065,from m5_stress_period_performance_oos.csv
+"99 % pinball x1e4, COVID-19 crash (2020-02-19..2020-03-23): vine - t | vine - Gaussian",+0.912 | +0.082,from m5_stress_period_performance_oos.csv
+"99 % pinball x1e4, Full out-of-sample period: vine - t | vine - Gaussian",+0.008 | +0.035,from m5_stress_period_performance_oos.csv
+"99 % pinball x1e4, Outside listed stress periods: vine - t | vine - Gaussian",-0.002 | +0.033,from m5_stress_period_performance_oos.csv
+"99 % pinball x1e4, US downgrade / euro crisis (2011-07-22..2011-10-03): vine - t | vine - Gaussian",+0.055 | +0.162,from m5_stress_period_performance_oos.csv
+windows with lower-tail (Gumbel 180) SPY-EEM pair copula,177 of 181,
+mean vine - t VaR99 (pp): SPY-EEM lower-tail windows | other windows,-0.022 | -0.156,"descriptive, 4 'other' windows only"
+"corr(vine lambda_L SPY-EEM - t lambda SPY-EEM, vine - t VaR99) across windows",-0.06,association only
+median SPY-EEM lower-tail dependence: vine lambda_L | t-copula lambda,0.62 | 0.38,
+days with loss above ALL three copula 99 % VaRs,27 of 3780,
+on those days: mean spread between copula VaRs | mean shortfall below the loss (pp),0.055 | 1.044,the dependence model moves VaR far less than the miss
+on those days: mean EWMA vol / window vol (Milestone 4 scaling factor),1.80 (median 1.22),"> 1: recent volatility above the 1,250-day window average"
+all days: mean |vine - t| VaR99 vs mean |EWMA scaled - unscaled| t VaR99 (pp),0.060 vs 0.753,size of the dependence-model effect vs the volatility-overlay effect on VaR
+days where the realised loss exceeds the simulation ceiling (comonotone worst case of clamped marginals),3,"no copula model could have produced such a loss; any such day is above all VaRs, so checking the crash days is exhaustive"
+Milestone 4: Gaussian copula 99 % pinball x1e4 without | with EWMA overlay,2.962 | 2.374,change from a volatility overlay
+Milestone 4: Student-t copula 99 % pinball x1e4 without | with EWMA overlay,2.989 | 2.375,change from a volatility overlay

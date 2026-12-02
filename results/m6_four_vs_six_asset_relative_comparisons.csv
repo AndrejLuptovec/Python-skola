@@ -1,0 +1,7 @@
+comparison,level,role,diff_x1e4_4asset,ci95_x1e4_4asset,p_4asset,diff_x1e4_6asset,ci95_x1e4_6asset,p_6asset,relative_diff_4asset,relative_diff_6asset,delta_6_minus_4,delta_ci95_low,delta_ci95_high,delta_boot_p_two_sided
+Archimedean vine copula - Gaussian copula,0.99,exploratory extension (requested),0.0352912,"[+0.021, +0.049]",0,0.0537881,"[+0.028, +0.076]",0.0005,0.0119154,0.0180055,0.00609014,-0.000977135,0.0142656,0.1185
+Archimedean vine copula - Student-t copula,0.99,exploratory extension (requested),0.00793984,"[-0.012, +0.031]",0.479,0.0344044,"[+0.010, +0.061]",0.0085,0.0026562,0.0114426,0.00878641,0.00192083,0.0167629,0.0205
+Student-t copula - Gaussian copula,0.99,"context: Milestone 3 primary comparison, repeated",0.0273514,"[+0.011, +0.040]",0.0015,0.0193836,"[-0.000, +0.035]",0.031,0.00923465,0.00648866,-0.00274599,-0.00589576,0.000379847,0.087
+Archimedean vine copula - Gaussian copula,0.95,exploratory extension,0.0080412,"[-0.006, +0.023]",0.283,0.0360181,"[+0.015, +0.058]",0.002,0.000947522,0.00426112,0.0033136,0.00135581,0.0053907,0.0025
+Archimedean vine copula - Student-t copula,0.95,exploratory extension,0.0263244,"[+0.015, +0.038]",0,0.0474374,"[+0.025, +0.069]",0,0.0031086,0.00561966,0.00251107,0.000172115,0.00485081,0.036
+Student-t copula - Gaussian copula,0.95,context,-0.0182832,"[-0.031, -0.004]",0.009,-0.0114192,"[-0.027, +0.007]",0.195,-0.00215438,-0.00135095,0.000803427,-0.000205503,0.0019072,0.1325
