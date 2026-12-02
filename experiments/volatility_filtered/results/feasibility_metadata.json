@@ -1,0 +1,12 @@
+{
+  "sample": "IN-SAMPLE feasibility (no forecast evaluation)",
+  "exploratory_research": true,
+  "lambda": 0.94,
+  "init_obs": 25,
+  "checks": {
+    "residual_sd_between_0.85_and_1.25": true,
+    "all_filtered_nu_fits_usable": true,
+    "mc_cv_var99_below_2pct": true
+  },
+  "projected_full_run_seconds": 208.5026094137913
+}

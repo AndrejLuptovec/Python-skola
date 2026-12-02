@@ -1,0 +1,31 @@
+comparison,type,date,score_diff_x1e4,realised_loss,VaR99_A,VaR99_B
+Filtered Student-t copula (new) vs Student-t copula (original),largest improvement,2020-03-16,-415.453,0.0580641,0.0765277,0.0159126
+Filtered Student-t copula (new) vs Student-t copula (original),largest improvement,2020-03-12,-390.038,0.0650306,0.0553104,0.0159126
+Filtered Student-t copula (new) vs Student-t copula (original),largest improvement,2020-03-18,-361.358,0.0527931,0.0903823,0.0159126
+Filtered Student-t copula (new) vs Student-t copula (original),largest improvement,2020-03-09,-206.719,0.0391427,0.0367933,0.0159126
+Filtered Student-t copula (new) vs Student-t copula (original),largest improvement,2020-03-11,-206.066,0.0368864,0.0526341,0.0159126
+Filtered Student-t copula (new) vs Student-t copula (original),largest deterioration,2013-04-15,162.91,0.0299636,0.0134666,0.034071
+Filtered Student-t copula (new) vs Student-t copula (original),largest deterioration,2013-06-20,142.425,0.0328604,0.0184641,0.033834
+Filtered Student-t copula (new) vs Student-t copula (original),largest deterioration,2024-12-18,83.6573,0.0229147,0.0144593,0.0234231
+Filtered Student-t copula (new) vs Student-t copula (original),largest deterioration,2016-09-09,58.7432,0.0209243,0.0104073,0.016341
+Filtered Student-t copula (new) vs Student-t copula (original),largest deterioration,2015-03-06,56.1811,0.0185651,0.0128881,0.0187751
+Filtered historical simulation (new) vs Historical simulation (original),largest improvement,2020-03-16,-425.594,0.0580641,0.0699424,0.0149547
+Filtered historical simulation (new) vs Historical simulation (original),largest improvement,2020-03-18,-371.715,0.0527931,0.0816446,0.0149547
+Filtered historical simulation (new) vs Historical simulation (original),largest improvement,2020-03-12,-336.811,0.0650306,0.048976,0.0149547
+Filtered historical simulation (new) vs Historical simulation (original),largest improvement,2020-03-11,-216.149,0.0368864,0.0466365,0.0149547
+Filtered historical simulation (new) vs Historical simulation (original),largest improvement,2020-03-09,-166.348,0.0391427,0.0317576,0.0149547
+Filtered historical simulation (new) vs Historical simulation (original),largest deterioration,2013-04-15,180.401,0.0299636,0.0117224,0.0318373
+Filtered historical simulation (new) vs Historical simulation (original),largest deterioration,2013-06-20,146.516,0.0328604,0.0170377,0.0318373
+Filtered historical simulation (new) vs Historical simulation (original),largest deterioration,2011-08-04,66.7467,0.0241119,0.0172843,0.0325729
+Filtered historical simulation (new) vs Historical simulation (original),largest deterioration,2011-08-08,59.6805,0.0297703,0.0237137,0.0325729
+Filtered historical simulation (new) vs Historical simulation (original),largest deterioration,2016-09-09,59.279,0.0209243,0.0102357,0.0162235
+Filtered Student-t copula (new) vs Student-t copula + portfolio EWMA overlay (M4),largest improvement,2020-03-09,-91.0988,0.0391427,0.0367933,0.0275914
+Filtered Student-t copula (new) vs Student-t copula + portfolio EWMA overlay (M4),largest improvement,2020-03-12,-86.0982,0.0650306,0.0553104,0.0466136
+Filtered Student-t copula (new) vs Student-t copula + portfolio EWMA overlay (M4),largest improvement,2020-02-24,-46.8912,0.0159678,0.0151116,0.0103751
+Filtered Student-t copula (new) vs Student-t copula + portfolio EWMA overlay (M4),largest improvement,2015-08-21,-43.3616,0.016344,0.0158031,0.0114231
+Filtered Student-t copula (new) vs Student-t copula + portfolio EWMA overlay (M4),largest improvement,2015-08-24,-35.329,0.0267187,0.0193959,0.0158273
+Filtered Student-t copula (new) vs Student-t copula + portfolio EWMA overlay (M4),largest deterioration,2013-06-20,36.6857,0.0328604,0.0184641,0.0221698
+Filtered Student-t copula (new) vs Student-t copula + portfolio EWMA overlay (M4),largest deterioration,2018-02-05,31.3082,0.021346,0.0142067,0.0173692
+Filtered Student-t copula (new) vs Student-t copula + portfolio EWMA overlay (M4),largest deterioration,2022-09-13,27.9259,0.0256946,0.0216378,0.0244586
+Filtered Student-t copula (new) vs Student-t copula + portfolio EWMA overlay (M4),largest deterioration,2021-05-12,18.2111,0.0181129,0.0156185,0.017458
+Filtered Student-t copula (new) vs Student-t copula + portfolio EWMA overlay (M4),largest deterioration,2018-02-02,16.3149,0.0183124,0.0111881,0.0128361

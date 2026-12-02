@@ -1,0 +1,23 @@
+key,model,level,exceedances,consecutive_pairs_n11,max_in_any_20_trading_days,max_in_one_calendar_month,months_with_2plus,longest_run
+hs,Historical simulation (original),0.95,172,24,8,7,43,3
+hs,Historical simulation (original),0.99,35,5,8,6,6,3
+tcop,Student-t copula (original),0.95,160,21,8,7,41,4
+tcop,Student-t copula (original),0.99,27,4,8,6,5,2
+tcop_ewma,Student-t copula + portfolio EWMA overlay (M4),0.95,238,21,8,6,76,3
+tcop_ewma,Student-t copula + portfolio EWMA overlay (M4),0.99,39,5,5,3,8,2
+fhs,Filtered historical simulation (new),0.95,194,14,8,5,60,3
+fhs,Filtered historical simulation (new),0.99,44,5,4,3,9,2
+ftcop,Filtered Student-t copula (new),0.95,190,13,8,5,56,3
+ftcop,Filtered Student-t copula (new),0.99,37,3,3,2,6,2
+gauss,Gaussian parametric (original),0.95,146,18,8,7,37,4
+gauss,Gaussian parametric (original),0.99,52,7,8,7,10,3
+gcop,Gaussian copula (original),0.95,157,19,8,7,40,3
+gcop,Gaussian copula (original),0.99,29,4,8,6,5,2
+hs_ewma,Historical simulation + portfolio EWMA overlay (M4),0.95,253,26,8,7,79,3
+hs_ewma,Historical simulation + portfolio EWMA overlay (M4),0.99,56,5,5,3,8,2
+gcop_ewma,Gaussian copula + portfolio EWMA overlay (M4),0.95,229,20,8,6,71,3
+gcop_ewma,Gaussian copula + portfolio EWMA overlay (M4),0.99,43,5,5,3,8,2
+fgcop,"Filtered Gaussian copula (new, supplementary)",0.95,186,13,8,5,55,3
+fgcop,"Filtered Gaussian copula (new, supplementary)",0.99,39,3,3,2,7,2
+vcop,"Archimedean vine copula (original, M5)",0.95,161,22,8,7,41,3
+vcop,"Archimedean vine copula (original, M5)",0.99,30,4,8,6,5,2

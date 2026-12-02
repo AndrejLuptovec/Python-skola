@@ -1,0 +1,5 @@
+run,base_seed,level,fgcop_exceedances,fgcop_mean_pinball_x1e4,fgcop_minus_tcop_x1e4,fgcop_minus_tcop_p,fgcop_minus_tcop_ewma_x1e4,fgcop_minus_tcop_ewma_p,fgcop_minus_fhs_x1e4,fgcop_minus_fhs_p,ftcop_exceedances,ftcop_mean_pinball_x1e4,ftcop_minus_tcop_x1e4,ftcop_minus_tcop_p,ftcop_minus_tcop_ewma_x1e4,ftcop_minus_tcop_ewma_p,ftcop_minus_fhs_x1e4,ftcop_minus_fhs_p
+main,20261121,0.95,186,7.71653,-0.751749,0.013,0.0184624,0.788,-0.00814582,0.758,190,7.71458,-0.753699,0.013,0.016512,0.807,-0.0100962,0.6935
+main,20261121,0.99,39,2.29871,-0.690463,0.059,-0.0767492,0.2205,-0.0178492,0.565,37,2.30034,-0.688831,0.059,-0.0751168,0.244,-0.0162168,0.626
+alternative,21261121,0.95,185,7.71556,-0.752718,0.013,0.0174935,0.796,-0.00911466,0.7415,190,7.71554,-0.752739,0.013,0.0174722,0.7935,-0.00913599,0.7275
+alternative,21261121,0.99,40,2.30178,-0.687393,0.0595,-0.0736796,0.238,-0.0147796,0.626,36,2.3039,-0.685279,0.0595,-0.0715655,0.2635,-0.0126655,0.7075

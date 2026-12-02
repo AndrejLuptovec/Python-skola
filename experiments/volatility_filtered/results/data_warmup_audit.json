@@ -1,0 +1,36 @@
+{
+  "sha256": "8c671f6422042beee1bb4f2dd1aa380cb7f96b7529b482275fc37e53d826f67d",
+  "same_file_as_main_project": true,
+  "warmup_rows_used_only_for_volatility_initialisation": true,
+  "first_calibration_return": "2006-01-04",
+  "tickers": {
+    "SPY": {
+      "first_price": "2004-01-02",
+      "first_return": "2004-01-05",
+      "returns_before_first_calibration_return": 504
+    },
+    "EEM": {
+      "first_price": "2004-01-02",
+      "first_return": "2004-01-05",
+      "returns_before_first_calibration_return": 504
+    },
+    "TLT": {
+      "first_price": "2004-01-02",
+      "first_return": "2004-01-05",
+      "returns_before_first_calibration_return": 504
+    },
+    "GLD": {
+      "first_price": "2004-11-18",
+      "first_return": "2004-11-19",
+      "returns_before_first_calibration_return": 282
+    }
+  },
+  "initial_value_weight_at_first_calibration_return": {
+    "SPY": 1.3435130036452757e-13,
+    "EEM": 1.3435130036452757e-13,
+    "TLT": 1.3435130036452757e-13,
+    "GLD": 1.2412474666517747e-07
+  },
+  "lambda": 0.94,
+  "init_obs": 25
+}

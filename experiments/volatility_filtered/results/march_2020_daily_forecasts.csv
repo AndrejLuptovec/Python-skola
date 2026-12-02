@@ -1,0 +1,6 @@
+date,data_used_up_to,realised_loss,hs_VaR99,hs_exceeded,tcop_VaR99,tcop_exceeded,tcop_ewma_VaR99,tcop_ewma_exceeded,fhs_VaR99,fhs_exceeded,ftcop_VaR99,ftcop_exceeded,fgcop_VaR99,fgcop_exceeded
+2020-02-28,2020-02-27,0.00520022,0.013973,False,0.0155152,False,0.0227524,False,0.0262118,False,0.0282762,False,0.0280673,False
+2020-03-09,2020-03-06,0.0391427,0.0149547,True,0.0159126,True,0.0275914,True,0.0317576,True,0.0367933,True,0.0364954,True
+2020-03-12,2020-03-11,0.0650306,0.0149547,True,0.0159126,True,0.0466136,True,0.048976,True,0.0553104,True,0.0552051,True
+2020-03-16,2020-03-13,0.0580641,0.0149547,True,0.0159126,True,0.0687988,False,0.0699424,False,0.0765277,False,0.0766413,False
+2020-03-18,2020-03-17,0.0527931,0.0149547,True,0.0159126,True,0.0783968,False,0.0816446,False,0.0903823,False,0.0902739,False

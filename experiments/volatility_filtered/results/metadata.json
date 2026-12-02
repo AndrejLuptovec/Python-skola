@@ -1,0 +1,31 @@
+{
+  "status": "EXPLORATORY RESEARCH, branch experiment/volatility-filtered-risk; not part of the main project",
+  "lambda": 0.94,
+  "init_obs": 25,
+  "n_sim": 200000,
+  "n_forecasts": 3780,
+  "first": "2010-12-21",
+  "last": "2025-12-31",
+  "dates_windows_seeds_identical_to_milestone3": true,
+  "original_results_reproduced_from_saved_files": true,
+  "filtered_nu_bound_warnings": [],
+  "filtered_nu_summary": {
+    "count": 181.0,
+    "mean": 7.947229120250576,
+    "std": 1.7218955759631032,
+    "min": 5.836459918308649,
+    "25%": 6.539274403924712,
+    "50%": 7.523692647840247,
+    "75%": 9.559991209024513,
+    "max": 12.02905056311996
+  },
+  "max_clamped_share": 0.00187,
+  "runtime_seconds": {
+    "walk_forward": 88.26073899999028,
+    "seed_rerun": 101.31773090001661
+  },
+  "seed_sensitivity_max_abs_var99_change": {
+    "fgcop": 0.0014486036129538332,
+    "ftcop": 0.0017573740171054758
+  }
+}

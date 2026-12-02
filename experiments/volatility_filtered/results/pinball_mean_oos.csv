@@ -1,0 +1,23 @@
+key,model,level,mean_pinball_x1e4
+hs,Historical simulation (original),0.95,8.45923
+tcop,Student-t copula (original),0.95,8.46828
+tcop_ewma,Student-t copula + portfolio EWMA overlay (M4),0.95,7.69806
+fhs,Filtered historical simulation (new),0.95,7.72467
+ftcop,Filtered Student-t copula (new),0.95,7.71458
+gauss,Gaussian parametric (original),0.95,8.56433
+gcop,Gaussian copula (original),0.95,8.48656
+hs_ewma,Historical simulation + portfolio EWMA overlay (M4),0.95,7.74413
+gcop_ewma,Gaussian copula + portfolio EWMA overlay (M4),0.95,7.68899
+fgcop,"Filtered Gaussian copula (new, supplementary)",0.95,7.71653
+vcop,"Archimedean vine copula (original, M5)",0.95,8.4946
+hs,Historical simulation (original),0.99,2.9378
+tcop,Student-t copula (original),0.99,2.98917
+tcop_ewma,Student-t copula + portfolio EWMA overlay (M4),0.99,2.37546
+fhs,Filtered historical simulation (new),0.99,2.31656
+ftcop,Filtered Student-t copula (new),0.99,2.30034
+gauss,Gaussian parametric (original),0.99,2.91182
+gcop,Gaussian copula (original),0.99,2.96182
+hs_ewma,Historical simulation + portfolio EWMA overlay (M4),0.99,2.40349
+gcop_ewma,Gaussian copula + portfolio EWMA overlay (M4),0.99,2.37352
+fgcop,"Filtered Gaussian copula (new, supplementary)",0.99,2.29871
+vcop,"Archimedean vine copula (original, M5)",0.99,2.99711
