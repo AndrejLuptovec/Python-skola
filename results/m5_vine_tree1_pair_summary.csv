@@ -1,0 +1,5 @@
+pair_unordered,n_windows_in_tree1,most_common_family,share_most_common,families_seen,tau_median,tau_min,tau_max,lambda_LL_median,lambda_UU_median,lambda_LU_median,lambda_UL_median
+EEM-SPY,181,gumbel 180°,0.9779,"gumbel 180° (177), gumbel 0° (4)",0.5333,0.4514,0.6914,0.617,0,0,0
+SPY-TLT,154,gumbel 270°,1,gumbel 270° (154),-0.2658,-0.371,-0.1343,0,0,0,0.3365
+GLD-TLT,114,gumbel 0°,0.5614,"gumbel 0° (64), gumbel 180° (28), frank 0° (22)",0.2129,0.1085,0.3063,0,0.1919,0,0
+EEM-GLD,94,gumbel 180°,0.7021,"gumbel 180° (66), gumbel 0° (15), frank 0° (13)",0.1657,0.1058,0.2216,0.1998,0,0,0

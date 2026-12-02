@@ -1,0 +1,88 @@
+{
+  "sample": "OUT-OF-SAMPLE, one-day-ahead; vine comparisons are an EXPLORATORY EXTENSION",
+  "first_forecast_date": "2010-12-21",
+  "last_forecast_date": "2025-12-31",
+  "n_forecasts": 3780,
+  "n_windows": 181,
+  "n_scenarios_per_window": 200000,
+  "seed_rule": "same as Milestone 3: SeedSequence([COPULA_SEED, window]); vine driver W = Phi(eps) with eps the Gaussian/t copulas' normals (common random numbers)",
+  "vine_specification": {
+    "library": "pyvinecopulib 1.0.1",
+    "families": [
+      "indep",
+      "clayton",
+      "gumbel",
+      "frank"
+    ],
+    "allow_rotations": true,
+    "selection_criterion": "bic",
+    "parametric_method": "mle",
+    "structure_selection": "Dissmann MST on |Kendall tau| (mst_prim)",
+    "truncation": "none",
+    "preselect_families": true
+  },
+  "fit_warnings": [
+    "Window 51 (2015-03-02): mle_below_itau: loglik 1035.8037 < 1035.8547; estimate retained.",
+    "Window 52 (2015-04-01): mle_below_itau: loglik 1024.2965 < 1024.3719; estimate retained.",
+    "Window 53 (2015-05-01): mle_below_itau: loglik 1005.1228 < 1005.2832; estimate retained.",
+    "Window 54 (2015-06-01): mle_below_itau: loglik 968.6880 < 968.8784; estimate retained.",
+    "Window 55 (2015-07-01): mle_below_itau: loglik 970.6002 < 970.7460; estimate retained.",
+    "Window 57 (2015-09-01): mle_below_itau: loglik 935.5602 < 935.6546; estimate retained.",
+    "Window 58 (2015-10-01): mle_below_itau: loglik 952.8424 < 952.9285; estimate retained.",
+    "Window 59 (2015-11-02): mle_below_itau: loglik 953.8539 < 953.9720; estimate retained.",
+    "Window 60 (2015-12-01): mle_below_itau: loglik 935.8673 < 935.9600; estimate retained.",
+    "Window 62 (2016-02-01): mle_below_itau: loglik 954.1976 < 954.2365; estimate retained.",
+    "Window 65 (2016-05-02): mle_below_itau: loglik 960.5868 < 960.6105; estimate retained."
+  ],
+  "n_windows_with_warnings": 11,
+  "n_parameters_at_bound": 0,
+  "n_distinct_structures": 3,
+  "family_counts_all_trees": {
+    "gumbel": 835,
+    "clayton": 60,
+    "frank": 53,
+    "independence": 138
+  },
+  "npars_summary": {
+    "count": 181.0,
+    "mean": 5.237569060773481,
+    "std": 0.5311650213693812,
+    "min": 4.0,
+    "25%": 5.0,
+    "50%": 5.0,
+    "75%": 6.0,
+    "max": 6.0
+  },
+  "max_clamped_share": 0.001845,
+  "runtime_seconds": {
+    "total_vine_walk_forward": 98.31043710000813,
+    "fit_mean": 0.04865403812187621,
+    "fit_max": 0.07339190001948737,
+    "sim_mean_200k": 0.48823656298162915,
+    "sim_max_200k": 1.5698717999912333,
+    "seed_sensitivity_rerun": 89.90532469999744
+  },
+  "milestone1_3_forecasts_reproduced": true,
+  "seed_sensitivity": {
+    "alternative_base_seed": 21261121,
+    "fits_identical": true,
+    "max_abs_var99_change": 0.00087347370844406
+  },
+  "bootstrap": {
+    "type": "moving block, non-circular",
+    "block_length": 20,
+    "resamples": 2000,
+    "seed": 20261122
+  },
+  "example_dates": {
+    "2014-07-15": "calm day (first trading day on/after 15 July)",
+    "2017-07-17": "calm day (first trading day on/after 15 July)",
+    "2018-02-05": "stress day (named market event)",
+    "2019-07-15": "calm day (first trading day on/after 15 July)",
+    "2020-03-12": "stress day (named market event)",
+    "2020-03-16": "stress day (named market event)",
+    "2022-09-13": "stress day (named market event)",
+    "2023-07-17": "calm day (first trading day on/after 15 July)",
+    "2025-04-04": "stress day (named market event)"
+  }
+}

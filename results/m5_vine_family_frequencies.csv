@@ -1,0 +1,19 @@
+tree,family_rotation,n_pair_copulas,share_within_tree
+1,frank 0°,35,0.06446
+1,gumbel 0°,83,0.1529
+1,gumbel 180°,271,0.4991
+1,gumbel 270°,154,0.2836
+2,clayton 270°,26,0.07182
+2,frank 0°,7,0.01934
+2,gumbel 0°,20,0.05525
+2,gumbel 180°,73,0.2017
+2,gumbel 270°,50,0.1381
+2,gumbel 90°,67,0.1851
+2,indep 0°,119,0.3287
+3,clayton 0°,8,0.0442
+3,clayton 180°,26,0.1436
+3,frank 0°,11,0.06077
+3,gumbel 0°,82,0.453
+3,gumbel 180°,27,0.1492
+3,gumbel 270°,8,0.0442
+3,indep 0°,19,0.105

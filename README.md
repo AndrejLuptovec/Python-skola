@@ -12,9 +12,13 @@ specification is in [`PROJECT_SPEC.md`](PROJECT_SPEC.md) (v1.0, unchanged).
   scientific review.
 * Milestone 3 (full out-of-sample comparison of four models) passed scientific
   review. **Its result is the primary finding.**
-* **Milestone 4 is complete.** It adds a common EWMA volatility overlay as a
-  secondary robustness check. It is waiting for scientific review. The final
-  report has not been drafted yet.
+* Milestone 4 adds a common EWMA volatility overlay as a secondary robustness
+  check.
+* **Milestone 5 is complete.** Following the professor's suggestion, it adds
+  an Archimedean vine copula (Clayton, Gumbel, Frank and Independence pair
+  copulas, selected by BIC with `pyvinecopulib`) as an **exploratory
+  extension**. It is waiting for scientific review. The final report has not
+  been drafted yet.
 
 ---
 
@@ -28,11 +32,13 @@ python -m src.run_milestone1    # Milestone 1 tables/figures (deterministic)
 python -m src.run_milestone2    # Milestone 2 copula fit on the first window (~10 s)
 python -m src.run_milestone3    # Milestone 3 out-of-sample backtest, 4 models (~4 min)
 python -m src.run_milestone4    # Milestone 4 EWMA overlay robustness check (~10 s)
-python -m pytest                # 67 tests: data, formulas, no-leakage, copulas, scoring, EWMA
+python -m src.run_milestone5_feasibility  # Milestone 5 vine feasibility on fixed windows (~20 s)
+python -m src.run_milestone5    # Milestone 5 vine out-of-sample backtest + seed re-run (~4 min)
+python -m pytest                # 86 tests: data, formulas, no-leakage, copulas, scoring, EWMA, vine
 ```
 
 Run all commands from the repository root. `run_milestone1` has no random
-component. `run_milestone2` and `run_milestone3` use the fixed seeds in
+component. `run_milestone2`, `run_milestone3` and both Milestone 5 scripts use the fixed seeds in
 `src/config.py`, so their outputs are bit-for-bit reproducible. The only
 exception is the measured runtimes stored in the JSON metadata.
 The analysis notebook `notebooks/01_milestone1_eda_baselines.py` uses the
@@ -562,6 +568,298 @@ Columns show the original forecast → the EWMA-adjusted forecast.
   differently, and the score differences are strongly skewed (a few crash days
   dominate). Both are reported, and neither is used as a primary test.
 
+## Milestone 5: Archimedean vine copula (exploratory extension)
+
+> **Why this exists.** The professor approved the topic and suggested looking
+> at vine copulas built from Archimedean pair copulas, because a single
+> Student-t copula may not capture the different kinds of dependence between
+> the assets. **Every comparison in this section is an EXPLORATORY EXTENSION.**
+> The pre-registered primary result is still the Milestone 3 comparison
+> (Student-t vs Gaussian copula). Milestones 1–4 (code, forecasts, results) are
+> unchanged. `run_milestone5` reads the saved Milestone 3 forecasts and checks
+> them against Milestone 1 before adding the vine.
+
+### Model (`src/vine.py`, all choices fixed in `src/config.py` before the run)
+
+The vine changes **only the dependence structure**. The calibration windows,
+pseudo-observations `u = rank/(n+1)`, empirical marginals with the same
+clamping rule, weights, VaR/ES estimator, refit days and window seeds are the
+ones from Milestones 2–3. A test checks that the vine and the Gaussian/t
+copulas use bit-identical marginals and pseudo-observations.
+
+| Component | Specification |
+|---|---|
+| Library | `pyvinecopulib` 1.0.1 (C++ vinecopulib), R-vine, 3 trees, no truncation |
+| Pair-copula families | Independence, Clayton, Gumbel, Frank |
+| Rotations | Clayton and Gumbel at 0°, 90°, 180°, 270°. Frank is radially symmetric and handles negative dependence with a negative parameter. |
+| Structure selection | Dißmann et al. (2013): tree by tree, a maximum spanning tree on \|Kendall's τ\| (Prim, deterministic) |
+| Family selection | lowest **BIC** per pair (the library's symmetry-based pre-selection is kept and uses window data only) |
+| Parameters | maximum likelihood per pair, sequential (tree 1 first, then trees 2–3 on h-function transforms) |
+| Simulation | inverse Rosenblatt transform of independent uniforms `W = Φ(ε)`, where `ε` are **exactly the normals that drive the Gaussian and t copula** in the same window (common random numbers). The library's own RNG is not used. |
+| Scenarios | 200,000 per refit (same as Milestone 3) |
+| Fit checks | A non-finite log-likelihood/AIC/BIC or a family outside the allowed set stops the run. Parameters on a bound and "MLE below Kendall-τ inversion" are flagged and reported. |
+
+**How rotations express joint crashes.** A pair copula's tail dependence sits
+in one corner of the unit square:
+
+* **Gumbel 180° (survival Gumbel)**: lower-tail dependence. Both assets crash
+  together, while joint booms are not linked. λ_L = 2 − 2^(1/θ).
+* **Clayton 0°**: also lower-tail dependence, λ_L = 2^(−1/θ).
+* **Gumbel 0° / Clayton 180°**: upper-tail dependence only (joint booms).
+* **Gumbel or Clayton 90°/270°**: negative dependence with tail dependence in
+  an off-diagonal corner, e.g. "SPY very low **while** TLT very high"
+  (flight to quality).
+* **Frank**: no tail dependence at all.
+
+The t-copula forces the same λ in both tails and ties every pair to one ν.
+The vine is not restricted in this way. It can give SPY/EEM a strong crash
+link, SPY/TLT a flight-to-quality corner and GLD a weak or independent link.
+
+### Step 1: feasibility (`python -m src.run_milestone5_feasibility`, IN-SAMPLE)
+
+Environment: Python 3.13.15, Windows 11, pyvinecopulib 1.0.1 installed from a
+binary wheel next to numpy 2.5.3, scipy 1.18.1 and pandas 3.0.5. There were no
+conflicts, and all 67 earlier tests still pass.
+
+**First calibration window (2006-01-04 … 2010-12-20, n = 1,250).** 100,000
+scenarios, with the same seed and marginals for all three copulas
+(`results/m5_feasibility_risk.csv`). MC standard errors come from 20 × 100,000
+replications.
+
+| model | VaR 95 % | ES 95 % | VaR 99 % | ES 99 % |
+|---|---:|---:|---:|---:|
+| Gaussian copula | 1.740 % (±0.009) | 2.738 % (±0.019) | 3.335 % (±0.034) | 4.505 % (±0.054) |
+| Student-t copula | 1.739 % (±0.012) | 2.794 % (±0.024) | 3.427 % (±0.033) | 4.714 % (±0.063) |
+| **Archimedean vine** | 1.751 % (±0.008) | 2.841 % (±0.020) | **3.508 %** (±0.036) | **4.817 %** (±0.052) |
+| *Historical simulation (window)* | 1.657 % | 2.614 % | 3.257 % | 4.360 % |
+
+In this window the vine gives the highest 99 % VaR and ES. Across the 20
+paired replications, the 99 % VaR of the vine is higher than the Gaussian
+copula's by +0.17 pp (SD 0.02) and higher than the t-copula's by +0.10 pp
+(SD 0.04, positive in all 20).
+
+**Selected vine, first window** (`results/m5_feasibility_vine_pairs.csv`):
+
+| tree | pair | family | rotation | θ | τ | tail dependence |
+|---|---|---|---:|---:|---:|---|
+| 1 | EEM–SPY | Gumbel | 180° | 3.00 | 0.67 | λ_L = 0.74 (joint crash) |
+| 1 | TLT–SPY | Gumbel | 270° | 1.35 | −0.26 | 0.33 in the corner TLT high / SPY low |
+| 1 | GLD–EEM | Gumbel | 180° | 1.21 | 0.18 | λ_L = 0.23 |
+| 2 | GLD–SPY \| EEM | Gumbel | 90° | 1.14 | −0.12 | 0.16 in the corner GLD low / SPY high |
+| 2 | TLT–EEM \| SPY | Clayton | 270° | 0.11 | −0.05 | ≈ 0 |
+| 3 | GLD–TLT \| SPY, EEM | Frank | 0° | 0.70 | 0.08 | none |
+
+The model has 6 parameters. Its log-likelihood is 1119.0, against 1047.3 for
+the Gaussian copula and 1183.9 for the t-copula.
+
+**Checks** (`results/m5_feasibility_simulation_checks.csv`). All pass:
+
+* Simulated margins are uniform (KS p ≥ 0.31).
+* The simulated Kendall τ of every first-tree pair matches the fitted value
+  within 0.01.
+* Simulated marginal quantiles match the window quantiles.
+* A refit gives an identical model (JSON).
+* The same seed gives bit-identical scenarios, and a different seed gives
+  different ones.
+* The driver is exactly Φ of the Gaussian copula's normals.
+
+**Joint tails on the u-scale, first window (in-sample):**
+
+| | window | Gaussian cop. | t cop. | vine |
+|---|---:|---:|---:|---:|
+| P(SPY ≤ 1 %, EEM ≤ 1 %) / 1 % | 0.56 | 0.48 | 0.62 | 0.73 |
+| P(SPY ≤ 5 %, EEM ≤ 5 %) / 5 % | 0.70 | 0.58 | 0.64 | 0.74 |
+| P(SPY ≤ 1 %, TLT ≥ 99 %) / 1 % | 0.24 | 0.08 | 0.22 | 0.33 |
+
+The vine matches the window better at 5 %, but it overstates the most extreme
+1 % co-crash frequency.
+
+**Runtime on the pre-specified windows 0, 36, 72, 108, 144 and 180**
+(`results/m5_feasibility_timing.csv`):
+
+* A vine fit takes 0.04–0.05 s.
+* 100,000 scenarios take 0.12–0.46 s.
+* The projected full walk-forward takes about 90 s, so 200,000 scenarios per
+  refit are feasible and **no reduction was needed**.
+* No fit had a parameter on a bound, and none raised an error.
+
+### Step 2: out-of-sample walk-forward (`python -m src.run_milestone5`)
+
+The protocol is identical to Milestone 3:
+
+* the same 181 monthly refits and the same 1,250 strictly earlier returns,
+* the same 3,780 one-day-ahead forecasts (2010-12-21 … 2025-12-31),
+* 200,000 scenarios per refit and the same window seeds.
+
+The run checks that the forecast dates, fit dates, windows and seeds equal
+those of Milestone 3. It also checks that the Milestone 3 exceedance counts and
+pinball means are reproduced exactly from the saved file.
+
+**Vine fits across the 181 windows** (`results/m5_vine_window_diagnostics.csv`,
+`results/m5_vine_pair_copulas_all_windows.csv`, `fig11`):
+
+* **No failures and 0 parameters on a bound.** Each window has 4–6
+  parameters (median 5).
+* **11 windows (2015-03 … 2016-05) are flagged `mle_below_itau`.** In these
+  windows the sequential MLE vine has a total log-likelihood 0.02–0.19 below
+  the same vine refitted by Kendall-τ inversion. This is expected from
+  *sequential* estimation, because each pair is maximised on its own rather
+  than on the joint likelihood. It is not an optimiser failure, and the
+  estimates were kept as fixed in advance.
+* **Three structures occur.** They differ only in how GLD and TLT are
+  attached:
+  * 2010-12 … 2016-09 (67 windows),
+  * 2016-06 … 2023-09 (87 windows),
+  * 2023-10 … 2025-12 (27 windows).
+* **Families over all 1,086 pair copulas:** Gumbel 835, Independence 138,
+  Clayton 60, Frank 53.
+* **In-window fit.** The vine's log-likelihood is *below* the t-copula's in
+  every window (median −59). The Archimedean family set fits the windows worse
+  than a single t-copula, even though it has more parameters.
+
+First-tree pairs (`results/m5_vine_tree1_pair_summary.csv`):
+
+| pair | windows in tree 1 | selected family (count) | median τ | median tail dependence |
+|---|---:|---|---:|---|
+| EEM–SPY | 181 | Gumbel 180° (177), Gumbel 0° (4) | 0.53 | λ_L = 0.62 |
+| SPY–TLT | 154 | Gumbel 270° (154) | −0.27 | 0.34 when SPY is low **and** TLT is high |
+| GLD–TLT | 114 | Gumbel 0° (64), Gumbel 180° (28), Frank (22) | 0.21 | mostly upper tail |
+| EEM–GLD | 94 | Gumbel 180° (66), Gumbel 0° (15), Frank (13) | 0.17 | λ_L = 0.20 |
+
+**SPY/EEM tail flip.** In 4 windows (refits 2018-11, 2019-02, 2019-03 and
+2020-06), BIC chose the *unrotated* Gumbel for SPY/EEM. This copula has strong
+upper-tail and zero lower-tail dependence, so the modelled crash link
+disappears for that month (`fig11` B). A one-parameter Archimedean family has
+its tail in only one corner, so a small likelihood difference can switch the
+whole tail. Outside these windows, the vine's SPY/EEM λ_L (0.54–0.76) is well
+above the t-copula's symmetric λ (0.18–0.63).
+
+### Results: all five models (`results/m5_backtest_summary_oos.csv`)
+
+> **OUT-OF-SAMPLE.** 3,780 forecasts. Expected exceedances are 189.0 at 95 %
+> and 37.8 at 99 %.
+
+| model | level | exc. | rate | Kupiec p | Christoffersen ind. p | mean pinball ×10⁻⁴ | mean VaR | max VaR | mean ES on exc. days | mean loss on exc. days |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Gaussian parametric | 99 % | 52 | 1.38 % | 0.028 | <0.001 | **2.912** | 1.76 % | 2.69 % | 1.73 % | 2.32 % |
+| Historical simulation | 99 % | 35 | 0.93 % | 0.643 | <0.001 | 2.938 | 2.04 % | 3.26 % | 2.46 % | 2.61 % |
+| Gaussian copula | 99 % | 29 | 0.77 % | 0.134 | <0.001 | 2.962 | 2.15 % | 3.41 % | 2.33 % | 2.73 % |
+| Student-t copula | 99 % | 27 | 0.71 % | 0.063 | <0.001 | 2.989 | 2.20 % | 3.50 % | 2.38 % | 2.78 % |
+| **Archimedean vine** | 99 % | 30 | 0.79 % | 0.186 | <0.001 | 2.997 | 2.18 % | 3.59 % | 2.39 % | 2.73 % |
+| Gaussian parametric | 95 % | 146 | 3.86 % | 0.001 | <0.001 | 8.564 | 1.23 % | 1.89 % | 1.39 % | 1.68 % |
+| Historical simulation | 95 % | 172 | 4.55 % | 0.198 | <0.001 | **8.459** | 1.14 % | 1.69 % | 1.63 % | 1.59 % |
+| Gaussian copula | 95 % | 157 | 4.15 % | 0.014 | <0.001 | 8.487 | 1.18 % | 1.81 % | 1.65 % | 1.65 % |
+| Student-t copula | 95 % | 160 | 4.23 % | 0.026 | <0.001 | 8.468 | 1.17 % | 1.79 % | 1.68 % | 1.64 % |
+| **Archimedean vine** | 95 % | 161 | 4.26 % | 0.032 | <0.001 | 8.495 | 1.17 % | 1.82 % | 1.65 % | 1.63 % |
+
+Mean and maximum VaR and ES per model are in
+`results/m5_risk_level_summary.csv`. The rows of the first four models are
+identical to Milestone 3.
+
+**Pinball comparisons for the vine** (`results/m5_pinball_comparisons_oos.csv`).
+The bootstrap is a 20-day moving-block bootstrap with 2,000 resamples and
+seed 20261122. Differences are vine minus the other model, ×10⁻⁴. A negative
+value favours the vine.
+
+| role | level | vine − … | mean diff | 95 % CI | relative | p |
+|---|---|---|---:|---|---:|---:|
+| **exploratory extension (requested)** | 99 % | Gaussian copula | +0.035 | [+0.021, +0.049] | +1.19 % | <0.001 |
+| **exploratory extension (requested)** | 99 % | Student-t copula | +0.008 | [−0.012, +0.031] | +0.27 % | 0.48 |
+| exploratory | 95 % | Gaussian copula | +0.008 | [−0.006, +0.023] | +0.09 % | 0.28 |
+| exploratory | 95 % | Student-t copula | +0.026 | [+0.015, +0.038] | +0.31 % | <0.001 |
+| exploratory | 99 % | Historical simulation | +0.059 | [+0.006, +0.103] | +2.02 % | 0.018 |
+| exploratory | 99 % | Gaussian parametric | +0.085 | [−0.103, +0.229] | +2.93 % | 0.33 |
+
+"<0.001" means that none of the 2,000 bootstrap resamples was as extreme.
+
+* **The vine does not forecast 99 % VaR more accurately than either copula.**
+  * Against the Gaussian copula it is significantly *worse* (+1.2 %).
+  * Against the Student-t copula the difference is not distinguishable from
+    zero (+0.3 %, p = 0.48).
+  * At 95 % it is significantly worse than the t-copula and level with the
+    Gaussian copula.
+  * All differences are small in absolute terms.
+* **Coverage.** The vine has 30 exceedances of 99 % VaR (37.8 expected).
+  Kupiec does not reject this (p = 0.19). Like every other model, it fails the
+  independence test.
+* **Why the extra tail flexibility does not pay off.**
+  * The vine's 99 % VaR is above the Gaussian copula's on 52 % of days and
+    below the t-copula's on 66 % of days.
+  * Its extra crash dependence is paid for on calm days, as with the t-copula
+    in Milestone 3.
+  * On the days that matter (COVID-19, 2018-02, 2025-04), all three copulas
+    sit at 1.4–2.2 % while the losses are 2–6.5 %.
+  * The error is dominated by the static volatility level of the 1,250-day
+    window, not by the dependence structure.
+* **Stress periods** (`results/m5_stress_period_performance_oos.csv`). In the
+  COVID-19 crash, all three copulas exceed their 99 % VaR on 8 of 24 days.
+  Over all listed stress periods, the vine's mean pinball loss is 9.67, against
+  9.54 for the t-copula and 9.61 for the Gaussian copula.
+* **Monte Carlo seed sensitivity** (`results/m5_seed_sensitivity_oos.csv`).
+  The vine was re-run with base seed 21261121.
+  * The fits are identical, and the 99 % VaR changes by at most 0.087 pp.
+  * At 99 %, vine minus Gaussian copula is +0.038 [+0.024, +0.052], and vine
+    minus t-copula is +0.011 [−0.010, +0.035].
+  * The conclusions are unchanged.
+
+### Concrete daily forecasts (`results/m5_daily_forecast_examples.csv`, `fig10`)
+
+The dates were fixed in `config.py` before the run:
+
+* **Stress days** are named market events.
+* **Calm days** are the first trading day on or after 15 July of 2014, 2017,
+  2019 and 2023.
+
+Each forecast uses only data up to the "data until" date. A model's threshold
+is exceeded when the realised loss is greater than its 99 % VaR.
+
+| date | type | data until | Gauss. param. | Hist. sim. | Gaussian cop. | Student-t cop. | **vine** | realised loss | exceeded by |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| 2014-07-15 | calm | 2014-06-30 | 1.57 % | 1.82 % | 1.95 % | 2.01 % | 2.03 % | 0.32 % | none |
+| 2017-07-17 | calm | 2017-06-30 | 1.23 % | 1.35 % | 1.42 % | 1.46 % | 1.42 % | −0.05 % (gain) | none |
+| 2018-02-05 | stress | 2018-01-31 | 1.20 % | 1.35 % | 1.39 % | 1.43 % | 1.39 % | **2.13 %** | all five |
+| 2019-07-15 | calm | 2019-06-28 | 1.24 % | 1.43 % | 1.49 % | 1.52 % | 1.48 % | −0.20 % (gain) | none |
+| 2020-03-12 | stress | 2020-02-28 | 1.23 % | 1.50 % | 1.57 % | 1.59 % | 1.56 % | **6.50 %** | all five |
+| 2020-03-16 | stress | 2020-02-28 | 1.23 % | 1.50 % | 1.57 % | 1.59 % | 1.56 % | **5.81 %** | all five |
+| 2022-09-13 | stress | 2022-08-31 | 1.79 % | 2.09 % | 2.19 % | 2.21 % | 2.13 % | **2.57 %** | all five |
+| 2023-07-17 | calm | 2023-06-30 | 1.89 % | 2.01 % | 2.20 % | 2.27 % | 2.20 % | −0.19 % (gain) | none |
+| 2025-04-04 | stress | 2025-03-31 | 1.65 % | 1.76 % | 1.88 % | 1.92 % | 1.89 % | **3.70 %** | all five |
+
+Before 12 March 2020, every model put the 1-in-100 daily loss at about
+1.2–1.6 %. The portfolio lost 6.5 %, about four times the vine's threshold.
+Next to that gap, the ranking of the dependence models barely matters.
+
+`fig10_m5_var99_forecasts_vs_losses.png` shows the Gaussian, Student-t and
+vine 99 % VaR against realised losses: panel A covers the full period, and
+panel B shows the COVID-19 crash day by day.
+
+### Limitations of Milestone 5
+
+1. **The returns are unfiltered, as in Milestones 2–3.** The vine is fitted to
+   raw, volatility-clustered returns, so its tail dependence partly reflects
+   volatility mixing. As instructed, no EWMA/GARCH filtering or EVT was added.
+2. **The families have one parameter each.** Each pair has tail dependence in
+   at most one corner. The tail can flip between corners from one window to
+   the next (SPY/EEM in 4 windows). BB and other two-parameter families were
+   not allowed.
+3. **Estimation and model selection are sequential.** Dißmann's tree-by-tree
+   selection with per-pair MLE is not a joint MLE, which explains the 11
+   `mle_below_itau` flags. There are no standard errors for the pair
+   parameters, and selection uncertainty is not carried into the forecasts.
+4. **The library reports no convergence flag.** Convergence is checked
+   indirectly: finite likelihood, parameter bounds and the comparison with
+   itau. There were 0 failures and 0 bound solutions.
+5. **The marginals are shared and clamped.** As in Milestone 3, simulated
+   returns cannot go beyond the worst day of the window. This caps ES equally
+   for every copula.
+6. **The bootstrap treats forecasts as fixed.** Monte Carlo error is checked
+   separately with the seed re-run. The vine comparisons are exploratory and
+   are not corrected for multiple testing.
+7. **The vine is not a pre-registered hypothesis.** It was added after the
+   Milestone 3 results were known. Its specification was fixed before the vine
+   was run, and no vine variant was tried or chosen based on out-of-sample
+   results.
+
 ## Repository layout
 
 ```
@@ -576,12 +874,15 @@ src/copula.py              empirical marginals, Kendall→R, Gaussian/t copulas,
 src/copula_backtest.py     walk-forward copula forecasts, per-window seeds, fit diagnostics
 src/scoring.py             pinball loss, moving-block bootstrap
 src/ewma.py                Milestone 4 EWMA volatility overlay (portfolio level)
+src/vine.py                Milestone 5 Archimedean vine copula: fit, checks, simulation, walk-forward
 src/eda.py                 descriptive statistics, tail quantiles, joint-tail diagnostic
 src/plots.py               figures
 src/run_milestone1.py      Milestone 1 reproduction script
 src/run_milestone2.py      Milestone 2: copula fit + VaR/ES on the first window
 src/run_milestone3.py      Milestone 3: out-of-sample comparison of all four models
 src/run_milestone4.py      Milestone 4: EWMA overlay robustness check
+src/run_milestone5_feasibility.py  Milestone 5: vine feasibility on fixed windows (in-sample)
+src/run_milestone5.py      Milestone 5: vine out-of-sample walk-forward, five-model comparison
 notebooks/                 analysis notebook (percent format)
 tests/                     pytest suite
 results/                   generated tables (CSV/JSON)
