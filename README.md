@@ -18,7 +18,8 @@ specification is in [`PROJECT_SPEC.md`](PROJECT_SPEC.md) (v1.0, unchanged).
   an Archimedean vine copula (Clayton, Gumbel, Frank and Independence pair
   copulas, selected by BIC with `pyvinecopulib`) as an **exploratory
   extension**. It is waiting for scientific review. The final report has not
-  been drafted yet.
+  been drafted yet. A summary for the auditor is in
+  [`MILESTONE5_HANDOFF.md`](MILESTONE5_HANDOFF.md).
 
 ---
 
