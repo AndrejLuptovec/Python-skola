@@ -1,0 +1,17 @@
+check,value,p_value,pass
+"simulated margin uniform (KS), SPY",0.00216779,0.734329,True
+"simulated margin uniform (KS), EEM",0.00244067,0.589738,True
+"simulated margin uniform (KS), TLT",0.00304066,0.312896,True
+"simulated margin uniform (KS), GLD",0.00196577,0.833657,True
+"Kendall tau GLD-EEM: fitted pair copula 0.176, window 0.174",0.177751,,True
+"Kendall tau TLT-SPY: fitted pair copula -0.257, window -0.237",-0.251154,,True
+"Kendall tau EEM-SPY: fitted pair copula 0.667, window 0.666",0.665144,,True
+"simulated marginal quantiles 1..99 % match window, SPY (max abs diff)",0.00154673,,True
+"simulated marginal quantiles 1..99 % match window, EEM (max abs diff)",0.00185171,,True
+"simulated marginal quantiles 1..99 % match window, TLT (max abs diff)",0.00036264,,True
+"simulated marginal quantiles 1..99 % match window, GLD (max abs diff)",0.000403488,,True
+vine refit gives identical model (JSON),1,,True
+same seed gives bit-identical scenarios,1,,True
+different seed gives different scenarios,1,,True
+"vine driver W = Phi(eps), eps = Gaussian-copula normals (common random numbers)",1,,True
+identical marginals and pseudo-observations in all models,1,,True

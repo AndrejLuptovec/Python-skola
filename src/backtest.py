@@ -47,6 +47,7 @@ MODEL_NAMES = {
     "hs": "Historical simulation",
     "gcop": "Gaussian copula",
     "tcop": "Student-t copula",
+    "vcop": "Archimedean vine copula",  # Milestone 5 (exploratory extension)
 }
 
 

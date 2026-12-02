@@ -1,0 +1,11 @@
+n_scenarios,model,level,VaR,ES,sim_seconds
+25000,Archimedean vine copula,0.95,0.0170296,0.0274232,0.0991721
+25000,Archimedean vine copula,0.99,0.0337448,0.0462693,0.0991721
+50000,Archimedean vine copula,0.95,0.0173032,0.0280302,0.207522
+50000,Archimedean vine copula,0.99,0.0346316,0.0472041,0.207522
+100000,Archimedean vine copula,0.95,0.0174594,0.0282413,0.406498
+100000,Archimedean vine copula,0.99,0.0350131,0.0478263,0.406498
+200000,Archimedean vine copula,0.95,0.0174911,0.028296,0.821138
+200000,Archimedean vine copula,0.99,0.0350669,0.0480317,0.821138
+400000,Archimedean vine copula,0.95,0.0174436,0.0282819,1.57749
+400000,Archimedean vine copula,0.99,0.0348441,0.0480526,1.57749

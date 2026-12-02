@@ -1,0 +1,5 @@
+q,"window_P(SPY<=q, EEM<=q)/q",Gaussian copula P/q,Student-t copula P/q,Archimedean vine copula P/q
+0.01,0.56,0.476,0.618,0.731
+0.025,0.704,0.5204,0.6152,0.7348
+0.05,0.704,0.5774,0.6368,0.7382
+0.1,0.736,0.6452,0.6801,0.7585

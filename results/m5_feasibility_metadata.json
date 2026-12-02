@@ -1,0 +1,252 @@
+{
+  "sample": "IN-SAMPLE feasibility on fixed calibration windows (no forecast evaluation)",
+  "environment": {
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pyvinecopulib": "1.0.1",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5"
+  },
+  "vine_specification": {
+    "families": [
+      "indep",
+      "clayton",
+      "gumbel",
+      "frank"
+    ],
+    "allow_rotations": true,
+    "selection_criterion": "bic",
+    "parametric_method": "mle",
+    "tree_criterion": "tau",
+    "tree_algorithm": "mst_prim",
+    "truncation": "none (all 3 trees)",
+    "preselect_families": true
+  },
+  "first_window": {
+    "loglik": 1118.99194870888,
+    "loglik_itau_same_families": 1116.3391403917417,
+    "aic": -2225.98389741776,
+    "bic": -2195.198504435982,
+    "npars": 6.0,
+    "structure": "T1: EEM-GLD; EEM-SPY; SPY-TLT / T2: EEM-TLT|SPY; GLD-SPY|EEM / T3: GLD-TLT|EEM,SPY",
+    "order": [
+      "GLD",
+      "TLT",
+      "EEM",
+      "SPY"
+    ],
+    "matrix": [
+      [
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0
+      ]
+    ],
+    "fit_seconds": 0.04323139999178238,
+    "warnings": [],
+    "vine_json": {
+      "loglik": 1118.9919487088803,
+      "nobs_": 1250,
+      "pair copulas": {
+        "tree0": {
+          "pc0": {
+            "fam": "Gumbel",
+            "ll": 56.34535080565806,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                1.2136231532839314
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 180,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc1": {
+            "fam": "Gumbel",
+            "ll": 123.10612676210796,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                1.346014843047347
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 270,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc2": {
+            "fam": "Gumbel",
+            "ll": 896.9667463914884,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                3.001501515847209
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 180,
+            "vt": [
+              "c",
+              "c"
+            ]
+          }
+        },
+        "tree1": {
+          "pc0": {
+            "fam": "Gumbel",
+            "ll": 28.747757757433533,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                1.1413093155407779
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 90,
+            "vt": [
+              "c",
+              "c"
+            ]
+          },
+          "pc1": {
+            "fam": "Clayton",
+            "ll": 5.662783264352203,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                0.10608629570554316
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 270,
+            "vt": [
+              "c",
+              "c"
+            ]
+          }
+        },
+        "tree2": {
+          "pc0": {
+            "fam": "Frank",
+            "ll": 8.163183727840046,
+            "nobs": 1250,
+            "npars": 1.0,
+            "par": {
+              "data": [
+                0.6985378032766713
+              ],
+              "shape": [
+                1,
+                1
+              ]
+            },
+            "rot": 0,
+            "vt": [
+              "c",
+              "c"
+            ]
+          }
+        }
+      },
+      "structure": {
+        "array": {
+          "d": 4,
+          "data": [
+            [
+              3,
+              4,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              2
+            ]
+          ],
+          "t": 3
+        },
+        "order": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      "threshold": 0.0,
+      "var_types": [
+        "c",
+        "c",
+        "c",
+        "c"
+      ]
+    },
+    "t_copula_nu": 4.293589100137463,
+    "t_copula_loglik": 1183.8730571928822,
+    "gaussian_copula_loglik": 1047.3447633696737
+  },
+  "feasibility_windows": [
+    0,
+    36,
+    72,
+    108,
+    144,
+    180
+  ],
+  "all_checks_pass": true,
+  "runtime": {
+    "vine_fit_seconds_mean": 0.04662393332788876,
+    "vine_fit_seconds_max": 0.05144609999842942,
+    "vine_sim_seconds_per_100k_mean": 0.2334840166634725,
+    "projected_full_walk_forward_seconds_200k": 92.96014596452491
+  },
+  "n_scenarios": 100000
+}

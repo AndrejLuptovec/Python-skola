@@ -81,3 +81,24 @@ SEED_SENSITIVITY_BASE = 20261121 + 1_000_000
 # Fixed by the review request; NOT tuned. sigma^2_t = L*sigma^2_{t-1} + (1-L)*r_{t-1}^2
 EWMA_LAMBDA = 0.94
 EWMA_INIT_OBS = 250   # sigma^2 at return position 250 = mean of r_0^2..r_249^2 (zero-mean)
+
+# --- Milestone 5: Archimedean vine copula extension (EXPLORATORY) -----------
+# Fixed before any vine forecast was evaluated. Nothing here may be tuned on
+# out-of-sample results. Marginals, windows, refits, weights, levels, seeds and
+# the bootstrap are inherited unchanged from Milestones 1-3.
+VINE_FAMILIES: tuple[str, ...] = ("indep", "clayton", "gumbel", "frank")  # pyvinecopulib names
+VINE_ALLOW_ROTATIONS = True        # Clayton/Gumbel at 0/90/180/270 deg; Frank covers tau<0 itself
+VINE_SELECTION_CRITERION = "bic"   # pair-copula family selection
+VINE_PARAMETRIC_METHOD = "mle"     # pair-copula parameter estimation
+VINE_TREE_CRITERION = "tau"        # Dissmann et al. (2013): maximum spanning trees on |Kendall tau|
+VINE_TREE_ALGORITHM = "mst_prim"   # deterministic
+VINE_N_SIM = 200_000               # scenarios per refit in the walk-forward (same as Milestone 3)
+VINE_FEASIBILITY_N_SIM = 100_000   # scenarios in the feasibility check on fixed windows
+# Feasibility windows: every 36th refit window (0-based), fixed by rule, not by outcome.
+VINE_FEASIBILITY_WINDOWS: tuple[int, ...] = (0, 36, 72, 108, 144, 180)
+# Daily forecast illustration (fixed before the vine run). Stress days are named
+# market events; calm days are the first trading day on/after 15 July of years
+# that contain no listed stress period. Illustration only, not evidence.
+VINE_EXAMPLE_STRESS_DAYS: tuple[str, ...] = (
+    "2018-02-05", "2020-03-12", "2020-03-16", "2022-09-13", "2025-04-04")
+VINE_EXAMPLE_CALM_YEARS: tuple[int, ...] = (2014, 2017, 2019, 2023)

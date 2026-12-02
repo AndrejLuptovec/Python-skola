@@ -392,3 +392,98 @@ def fig_m4_overlay(fc, adj, sc, loss, path, zoom=("2020-01-15", "2020-06-30")):
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
+
+
+# ----------------------------------------------------------------------------
+# Milestone 5: Archimedean vine copula (exploratory extension)
+# ----------------------------------------------------------------------------
+M5_STYLE = {
+    "gcop": ("Gaussian copula", C["orange"], "-"),
+    "tcop": ("Student-t copula", C["aqua"], "-"),
+    "vcop": ("Archimedean vine copula", C["blue"], "-"),
+}
+
+
+def fig_m5_var_forecasts(fc: pd.DataFrame, loss: pd.Series, examples: pd.DataFrame, path,
+                         zoom=("2020-02-10", "2020-04-30")):
+    """What did the copula models predict for tomorrow's loss, and what happened?"""
+    loss = loss.reindex(fc.index)
+    fig, axes = plt.subplots(2, 1, figsize=(12, 8.6), gridspec_kw={"height_ratios": [1, 1.35]})
+    ax = axes[0]
+    _shade_stress(ax, fc.index[0], fc.index[-1])
+    ax.plot(loss.index, loss, color=C["muted"], lw=0.45, label="Realised portfolio loss")
+    for m, (name, c, ls) in M5_STYLE.items():
+        v = fc[f"{m}_var_99"]
+        ax.plot(v.index, v, color=c, ls=ls, lw=1.2, drawstyle="steps-post",
+                label=f"{name} 99 % VaR ({int((loss > v).sum())} exceedances)")
+    ax.set_ylim(-0.02, 0.075)
+    ax.yaxis.set_major_formatter(PCT)
+    ax.set_ylabel("Daily portfolio loss")
+    ax.set_title(f"A. 99 % one-day VaR forecasts vs realised losses, 2010-12-21 … 2025-12-31  [{OOS}]")
+    ax.legend(loc="upper right", ncol=2)
+
+    ax = axes[1]
+    lo, hi = pd.Timestamp(zoom[0]), pd.Timestamp(zoom[1])
+    sl = slice(lo, hi)
+    _shade_stress(ax, lo, hi)
+    l = loss.loc[sl]
+    vmax = fc.loc[sl, [f"{m}_var_99" for m in M5_STYLE]].max(axis=1)
+    vmin = fc.loc[sl, [f"{m}_var_99" for m in M5_STYLE]].min(axis=1)
+    colors = np.where(l > vmax, C["ink"], np.where(l > vmin, C["ink2"], C["axis"]))
+    ax.bar(l.index, l, width=0.8, color=colors, label="Realised loss (dark = above all three VaRs)")
+    for m, (name, c, ls) in M5_STYLE.items():
+        v = fc.loc[sl, f"{m}_var_99"]
+        ax.plot(v.index, v, color=c, ls=ls, lw=1.8, drawstyle="steps-post",
+                label=f"{name} 99 % VaR ({int((l > v).sum())} exceedances in panel)")
+    shown = [d for d in examples.index if lo <= d <= hi]
+    for i, d in enumerate(shown):
+        left = i % 2 == 0
+        ax.annotate(f"{d:%d %b %Y}: loss {loss[d]:.1%}\n99 % VaR: vine {fc.at[d, 'vcop_var_99']:.1%}, "
+                    f"t {fc.at[d, 'tcop_var_99']:.1%}, Gauss {fc.at[d, 'gcop_var_99']:.1%}",
+                    xy=(d, loss[d]), xytext=(-18 if left else 18, 8), textcoords="offset points",
+                    fontsize=7.5, color=C["ink"], va="bottom", ha="right" if left else "left",
+                    bbox=dict(boxstyle="round,pad=0.25", fc=C["surface"], ec=C["axis"], lw=0.6),
+                    arrowprops=dict(arrowstyle="-", color=C["ink2"], lw=0.6))
+    ax.axhline(0, color=C["axis"], lw=0.8)
+    ax.set_ylim(-0.065, 0.085)
+    ax.yaxis.set_major_formatter(PCT)
+    ax.set_ylabel("Daily portfolio loss")
+    ax.set_title(f"B. Zoom: COVID-19 crash. Forecast made before the day vs the loss that occurred  [{OOS}]")
+    ax.legend(loc="upper right", fontsize=7.5)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def fig_m5_vine_diagnostics(diag: pd.DataFrame, pairs: pd.DataFrame, tdiag: pd.DataFrame, path):
+    """Which pair-copula families were selected, and how strong is the SPY/EEM crash dependence?"""
+    fig, axes = plt.subplots(2, 1, figsize=(12, 6.4), sharex=True)
+    ax = axes[0]
+    d = diag["fit_date"]
+    fam_cols = [("n_gumbel", "Gumbel", C["blue"]), ("n_clayton", "Clayton", C["orange"]),
+                ("n_frank", "Frank", C["aqua"]), ("n_independence", "Independence", C["axis"])]
+    bottom = np.zeros(len(diag))
+    for col, name, c in fam_cols:
+        ax.bar(d, diag[col], bottom=bottom, width=25, color=c, label=name, align="edge")
+        bottom += diag[col].to_numpy()
+    ax.set_ylim(0, 7.1)
+    ax.set_yticks(range(7))
+    ax.set_ylabel("Pair copulas (of 6)")
+    ax.set_title("A. Pair-copula families selected by BIC in each calibration window (all trees)")
+    ax.legend(loc="upper left", ncol=4)
+    ax = axes[1]
+    _shade_stress(ax, d.iloc[0], d.iloc[-1])
+    se = pairs[(pairs.tree == 1) & (pairs.pair.isin(["SPY-EEM", "EEM-SPY"]))].set_index("fit_date")
+    ax.plot(se.index, se["lambda_LL"], color=C["blue"], lw=1.6, drawstyle="steps-post",
+            label="Vine: lower-tail dependence λ_L of SPY/EEM pair copula "
+                  "(0 where BIC chose unrotated Gumbel = upper tail only)")
+    if "lambda_spy_eem_t" in tdiag:
+        ax.plot(tdiag["fit_date"], tdiag["lambda_spy_eem_t"], color=C["aqua"], lw=1.3,
+                drawstyle="steps-post", label="Student-t copula: λ_L = λ_U for SPY/EEM")
+    ax.set_ylim(0, 1)
+    ax.set_ylabel("Tail dependence λ")
+    ax.set_title("B. Estimated SPY/EEM crash dependence per window (in-window fits)")
+    ax.legend(loc="lower left")
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
