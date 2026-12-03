@@ -221,8 +221,11 @@ to the previous trading day. ✗ marks a loss above the VaR.
 
 ## 5. Did risk modelling during crises improve?
 
-**Yes, in the sense of faster reaction.** In every listed stress period the
-filtered models' 99 % pinball loss is far below the original models'.
+**Mostly yes, in the sense of faster reaction.** In most of the listed stress
+periods the filtered models' 99 % pinball loss is clearly below the original
+models', and the same holds for all listed stress periods pooled. The
+exception is the 2011 US-downgrade period, where the filtered models were
+worse (see below).
 
 | period | t copula | filtered t |
 |---|---:|---:|
