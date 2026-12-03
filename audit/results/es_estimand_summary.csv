@@ -1,0 +1,5 @@
+sample,level,tail_points_ge_VaR,n_times_1_minus_a,mean_rel_diff,max_abs_rel_diff,mean_abs_diff_bp,mean_rel_diff_of_excess
+"Historical simulation, 181 windows x 1,250 losses",0.95,63,62.5,0.00279045,0.00361884,0.504957,0.00796032
+"Historical simulation, 181 windows x 1,250 losses",0.99,13,12.5,0.0120321,0.017313,3.69417,0.0388968
+"Copulas + vine, windows 0/90/180 x 200,000 scenarios",0.95,10000,10000,-3.02112e-16,6.46685e-16,-5.58966e-14,-9.60555e-16
+"Copulas + vine, windows 0/90/180 x 200,000 scenarios",0.99,2000,2000,-2.03373e-16,1.317e-15,-4.62593e-14,-9.50028e-16

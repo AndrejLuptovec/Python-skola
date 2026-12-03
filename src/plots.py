@@ -31,7 +31,6 @@ plt.rcParams.update({
 })
 
 PCT = matplotlib.ticker.PercentFormatter(1.0, decimals=0)
-PCT1 = matplotlib.ticker.PercentFormatter(1.0, decimals=1)
 
 
 def _shade_stress(ax, start=None, end=None, label=True):

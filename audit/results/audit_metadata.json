@@ -1,0 +1,48 @@
+{
+  "purpose": "scientific audit, issue #1; read-only with respect to results/ and figures/",
+  "es_reproduced_exactly": true,
+  "bootstrap_rows": 56,
+  "bootstrap_max_abs_p_dev_vs_saved": 0.0,
+  "bootstrap_decision_conflicts_percentile_vs_p": [
+    {
+      "source": "M5",
+      "comparison": "Archimedean vine copula - Gaussian parametric",
+      "level": 0.95
+    },
+    {
+      "source": "M6 (six assets)",
+      "comparison": "Student-t copula - Gaussian copula",
+      "level": 0.99
+    },
+    {
+      "source": "M4",
+      "comparison": "Historical simulation: EWMA overlay - original",
+      "level": 0.99
+    },
+    {
+      "source": "M4",
+      "comparison": "Gaussian copula: EWMA overlay - original",
+      "level": 0.99
+    },
+    {
+      "source": "M4",
+      "comparison": "Student-t copula: EWMA overlay - original",
+      "level": 0.99
+    },
+    {
+      "source": "Experiment 1 (branch, read-only)",
+      "comparison": "Filtered historical simulation (new) - Historical simulation (original)",
+      "level": 0.99
+    },
+    {
+      "source": "Experiment 1 (branch, read-only)",
+      "comparison": "Filtered Student-t copula (new) - Student-t copula (original)",
+      "level": 0.99
+    },
+    {
+      "source": "Experiment 1 (branch, read-only)",
+      "comparison": "Student-t copula + portfolio EWMA overlay (M4) - Student-t copula (original)",
+      "level": 0.99
+    }
+  ]
+}

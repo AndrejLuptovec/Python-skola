@@ -18,7 +18,7 @@ from src import m6
 from src import vine as vn
 from src.backtest import walk_forward_forecasts
 from src.copula import CopulaModel
-from src.copula_backtest import CopulaBoundWarning, walk_forward_copula_forecasts, window_seed
+from src.copula_backtest import walk_forward_copula_forecasts, window_seed
 from src.returns import weight_vector
 from src.run_milestone6 import joint_relative_bootstrap
 from src.vine import VineModel, walk_forward_vine_forecasts

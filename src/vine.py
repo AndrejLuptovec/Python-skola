@@ -37,10 +37,10 @@ therefore checked explicitly:
    the run stops, nothing is substituted);
 2. every family must be in the allowed set (otherwise ``VineFitError``);
 3. no pair-copula parameter may lie on (or within 1 % of) its parameter bound
-   (otherwise ``VineBoundWarning``, value kept and reported);
+   (otherwise ``VineFitWarning``, value kept and reported);
 4. the MLE vine must not have a lower log-likelihood than the same vine
    (structure + families) refitted by inversion of Kendall's tau (otherwise
-   ``VineBoundWarning`` "mle_below_itau", value kept and reported).
+   ``VineFitWarning`` "mle_below_itau", value kept and reported).
 
 Simulation (common random numbers)
 ----------------------------------
@@ -72,8 +72,6 @@ from .returns import weight_vector
 from .risk import historical_var_es
 
 ALLOWED_FAMILIES = frozenset(config.VINE_FAMILIES)
-FAMILY_LABELS = {"indep": "Independence", "clayton": "Clayton", "gumbel": "Gumbel",
-                 "frank": "Frank"}
 BOUND_RTOL = 0.01
 
 
@@ -83,10 +81,6 @@ class VineFitError(RuntimeError):
 
 class VineFitWarning(UserWarning):
     """A vine fit diagnostic needs attention (bound solution, MLE below itau)."""
-
-
-# Kept for readability in callers / tests.
-VineBoundWarning = VineFitWarning
 
 
 def family_name(fam) -> str:

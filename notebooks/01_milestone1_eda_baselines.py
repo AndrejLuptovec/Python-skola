@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 
 import pandas as pd
 
-from src import config, eda
+from src import eda
 from src.backtest import evaluate, exceedances_by_year, walk_forward_forecasts
 from src.data import audit, load_prices
 from src.returns import losses, portfolio_returns, simple_returns
